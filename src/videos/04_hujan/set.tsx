@@ -48,9 +48,9 @@ const PUDDLES: [number, number, number][] = [[-3, 10.5, 0.7], [2, 9.8, 0.9], [4.
 const CLOUDS: [number, number, number, number][] = [ // [x0, y, z, scale] - drift handled per frame
   [0, 10.5, -8, 1.6], [1, 12, -12, 1.9], [2, 9.5, -6, 1.3], [3, 11, -10, 1.5],
 ];
-const TABLE: [number, number] = [-1.8, 2.7];
-const CHAIRS: [number, number][] = [[-1.8, 3.4], [-2.35, 3.4], [-1.25, 3.4]];
-const CUPS: [number, number][] = [[-2.35, 2.7], [-1.8, 2.7], [-1.25, 2.7]];
+const TABLE: [number, number] = [1.8, 2.7];
+const CHAIRS: [number, number][] = [[1.8, 3.4], [2.35, 3.4], [1.25, 3.4]];
+const CUPS: [number, number][] = [[2.35, 2.7], [1.8, 2.7], [1.25, 2.7]];
 
 export const SetAfter: React.FC<P> = ({f, st, cam, vel}) => {
   const ra = rainAmt(f), wa = wetAmt(f), ca = cloudAmt(f), rb = rainbowAmt(f), fa = fogAmt(f), sa = sunAmt(f);
@@ -170,9 +170,9 @@ export const SetAfter: React.FC<P> = ({f, st, cam, vel}) => {
     {/* ======== TABLE + CHAIRS (inside, from beat 4 on) ======== */}
     {f >= 510 && (<>
       <group position={[TABLE[0], 0, TABLE[1]]}>
-        <mesh position={[0, 0.75, 0]} material={wood}><boxGeometry args={[1.0, 0.06, 0.7]} /></mesh>
+        <mesh position={[0, 0.62, 0]} material={wood}><boxGeometry args={[1.0, 0.06, 0.7]} /></mesh>
         {[[-0.45, -0.3], [0.45, -0.3], [-0.45, 0.3], [0.45, 0.3]].map(([x, z], i) => (
-          <mesh key={i} position={[x, 0.37, z]} material={woodD}><boxGeometry args={[0.06, 0.75, 0.06]} /></mesh>
+          <mesh key={i} position={[x, 0.31, z]} material={woodD}><boxGeometry args={[0.06, 0.62, 0.06]} /></mesh>
         ))}
       </group>
       {CHAIRS.map(([x, z], i) => (
@@ -188,14 +188,14 @@ export const SetAfter: React.FC<P> = ({f, st, cam, vel}) => {
     {/* ======== CUPS + STEAM (beats 6-8) ======== */}
     {f >= 870 && f < 1260 && (<>
       {CUPS.map(([x, z], i) => (
-        <mesh key={i} position={[x, 0.81, z]} material={cupMats[i]}>
-          <cylinderGeometry args={[0.06, 0.05, 0.12, 18]} />
+        <mesh key={i} position={[x, 0.73, z]} material={cupMats[i]}>
+          <cylinderGeometry args={[0.085, 0.07, 0.16, 18]} />
         </mesh>
       ))}
       {CUPS.map(([x, z], i) => {
         const ph = ((f * 0.012 + i * 0.33) % 1);
         return (
-          <sprite key={i} position={[x, 0.95 + ph * 0.25, z]} scale={[0.16 + ph * 0.1, 0.16 + ph * 0.1, 1]}>
+          <sprite key={i} position={[x, 0.84 + ph * 0.25, z]} scale={[0.16 + ph * 0.1, 0.16 + ph * 0.1, 1]}>
             <spriteMaterial map={blobTex} transparent opacity={0.55 * (1 - ph)} depthWrite={false} />
           </sprite>
         );
@@ -224,12 +224,12 @@ export const SetAfter: React.FC<P> = ({f, st, cam, vel}) => {
       {[-2.4, 2.4].map((x) => (
         <mesh key={x} position={[x, 1.5, 3.9]}>
           <planeGeometry args={[2.0, 1.5]} />
-          <meshBasicMaterial map={fogTex} transparent opacity={0.92 * fa} depthWrite={false} />
+          <meshBasicMaterial map={fogTex} transparent opacity={0.92 * fa} depthWrite={false} side={THREE.DoubleSide} />
         </mesh>
       ))}
     </>)}
     {sa > 0 && (
-      <sprite position={[-2.4, 1.6, 3.85]} scale={[1.8, 1.8, 1]}>
+      <sprite position={[2.4, 1.6, 3.85]} scale={[1.8, 1.8, 1]}>
         <spriteMaterial map={sunTex} transparent opacity={0.9 * sa} depthWrite={false} blending={THREE.AdditiveBlending} />
       </sprite>
     )}

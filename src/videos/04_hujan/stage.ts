@@ -119,11 +119,11 @@ export function stage(f: number): Stage {
       // over during the cut from beat 4). No walk across the frame: walking left->right in
       // front of the kids covered Arza's face for 18 frames (OCCL passing). He just
       // presents the 3 towels. Kids gaze at him.
-      const g: [number, number] = [-0.2, 2.8];
+      const g: [number, number] = [-0.25, 2.55];
       P.push(
-        {p: [-0.9, 0, 3.2], who: 'arza', gaze: [-0.2, 1.2, 2.8], ...seq(lf, [[0, 'idle', 'happy']])},
-        {p: [0.5, 0, 3.3], who: 'dira', gaze: [-0.2, 1.2, 2.8], ...seq(lf, [[0, 'idle', 'happy']])},
-        {p: [-0.4, 0, 3.2], who: 'amira', gaze: [-0.2, 1.2, 2.8], ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [-0.75, 0, 3.1], who: 'arza', gaze: [-0.25, 1.2, 2.55], ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [0.65, 0, 3.2], who: 'dira', gaze: [-0.25, 1.2, 2.55], ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [0.25, 0, 3.15], who: 'amira', gaze: [-0.25, 1.2, 2.55], ...seq(lf, [[0, 'idle', 'happy']])},
         {p: [g[0], 0, g[1]], who: 'goldman', pace: 1.2, talk: talkIn(lf, 0, 41), gaze: [0, 0.8, 3.2], ...seq(lf, [[0, 'walk', 'happy'], [90, 'present', 'happy']])},
       );
       break;
@@ -134,21 +134,21 @@ export function stage(f: number): Stage {
       // never walks between the camera and the kids (FGBLOCK). He serves the cups.
       // Table at z 2.7, kids at z 3.4: 0.7 m clear of the table's PT radius (0.578).
       P.push(
-        {p: [-1.8, 0, 3.4], who: 'arza', sit: true, view: 'front', gaze: [-0.5, 1.2, 2.0], ...seq(lf, [[0, 'idle', 'happy']])},
-        {p: [-2.35, 0, 3.4], who: 'dira', sit: true, view: 'front', gaze: [-0.5, 1.2, 2.0], ...seq(lf, [[0, 'idle', 'happy']])},
-        {p: [-1.25, 0, 3.4], who: 'amira', sit: true, view: 'front', gaze: [-0.5, 1.2, 2.0], ...seq(lf, [[0, 'idle', 'happy']])},
-        {p: [-0.5, 0, 2.0], who: 'goldman', talk: talkIn(lf, 1, 82), gaze: [-1.8, 0.8, 3.4], ...seq(lf, [[0, 'present', 'happy'], [120, 'idle', 'happy']])},
+        {p: [1.8, 0, 3.4], who: 'arza', sit: true, view: 'front', gaze: [0.5, 1.2, 2.0], ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [2.35, 0, 3.4], who: 'dira', sit: true, view: 'front', gaze: [0.5, 1.2, 2.0], ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [1.25, 0, 3.4], who: 'amira', sit: true, view: 'front', gaze: [0.5, 1.2, 2.0], ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [0.5, 0, 2.0], who: 'goldman', talk: talkIn(lf, 1, 82), gaze: [1.8, 0.8, 3.4], ...seq(lf, [[0, 'present', 'happy'], [120, 'idle', 'happy']])},
       );
       break;
     }
     case 'jendela': {
       // quiet beat: backs to camera, watching the rain through the left window.
-      const win: [number, number, number] = [-1.8, 1.5, 4.0];
+      const win: [number, number, number] = [1.8, 1.5, 4.0];
       P.push(
-        {p: [-1.8, 0, 3.4], who: 'arza', sit: true, view: 'back', gaze: win, ...seq(lf, [[0, 'idle', 'happy']])},
-        {p: [-2.35, 0, 3.4], who: 'dira', sit: true, view: 'back', gaze: win, ...seq(lf, [[0, 'idle', 'happy']])},
-        {p: [-1.25, 0, 3.4], who: 'amira', sit: true, view: 'back', gaze: win, ...seq(lf, [[0, 'idle', 'happy']])},
-        {p: [-2.4, 0, 1.6], who: 'goldman', gaze: [-1.8, 0.8, 3.4], ...seq(lf, [[0, 'idle', 'neutral']])},
+        {p: [1.8, 0, 3.4], who: 'arza', sit: true, view: 'back', gaze: win, ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [2.35, 0, 3.4], who: 'dira', sit: true, view: 'back', gaze: win, ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [1.25, 0, 3.4], who: 'amira', sit: true, view: 'back', gaze: win, ...seq(lf, [[0, 'idle', 'happy']])},
+        {p: [-2.4, 0, 1.6], who: 'goldman', gaze: [1.8, 0.8, 3.4], ...seq(lf, [[0, 'idle', 'neutral']])},
       );
       break;
     }
@@ -158,10 +158,10 @@ export function stage(f: number): Stage {
       // left-to-right order (Dira leftmost, Arza middle, Amira rightmost) so nobody
       // ever crosses anyone (PP gate). They stand 0.7 m from the table centre
       // (z 3.4 vs table z 2.7) so the PT checker stays clear.
-      const a = moveTo(lf, [-1.8, 3.4], [0.0, 3.4], 75, 150);
-      const d = moveTo(lf, [-2.35, 3.4], [-0.9, 3.4], 75, 150);
-      const m = moveTo(lf, [-1.25, 3.4], [0.9, 3.5], 75, 150);
-      const win: [number, number, number] = [-1.8, 1.5, 4.0];
+      const a = moveTo(lf, [1.8, 3.4], [0.0, 3.4], 75, 150);
+      const d = moveTo(lf, [2.35, 3.4], [0.9, 3.4], 75, 150);
+      const m = moveTo(lf, [1.25, 3.4], [-0.9, 3.5], 75, 150);
+      const win: [number, number, number] = [1.8, 1.5, 4.0];
       P.push(
         {p: [a[0], 0, a[1]], who: 'arza', pace: 1.4, gaze: win, ...seq(lf, [[0, 'idle', 'happy'], [75, 'walk', 'happy']])},
         {p: [d[0], 0, d[1]], who: 'dira', pace: 1.4, gaze: win, ...seq(lf, [[0, 'idle', 'happy'], [75, 'walk', 'happy']])},
@@ -207,7 +207,7 @@ export function stage(f: number): Stage {
   }
   return {
     people: P, carts: [], extra: [], cars: [], meters: [],
-    things: {table: {p: [-1.8, 0, 2.7]}},
+    things: {table: {p: [1.8, 0, 2.7]}},
     clock: 9 + f / 30 / 120, nStoryCars: 0,
   };
 }
