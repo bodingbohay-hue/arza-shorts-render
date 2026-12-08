@@ -1,0 +1,76 @@
+# Render video — Arza Shorts (Remotion, GitHub Actions)
+#
+# Render gratis di GitHub Actions (repo publik = menit gratis tanpa batas).
+# Cara pakai: buka tab Actions di GitHub > pilih "Render video" > Run workflow,
+# lalu isi nama video (folder di src/videos) dan composition. Hasil MP4-nya
+# bisa di-download dari Artifacts setelah job selesai.
+#
+# Bukti konsep: composition yang sudah ada adalah 04_hujan (Episode C,
+# "Arza dan Hujan Deras") dengan composition Final720 (720x1280, 30fps).
+# Composition Episode A ("Arza dan Es Krim Bertiga") akan ditambahkan begitu
+# staging/takes-nya selesai — workflow ini tidak perlu diubah, cukup pilih
+# nama video-nya saat Run workflow.
+
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video folder under src/videos (e.g. 04_hujan)"
+        required: true
+        default: "04_hujan"
+        type: string
+      composition:
+        description: "Composition ID (Video = 1080x1920, Preview = 540x960, Final720 = 720x1280)"
+        required: true
+        default: "Final720"
+        type: string
+      look:
+        description: "Look tier (lite or full)"
+        required: true
+        default: "lite"
+        type: choice
+        options:
+          - lite
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360 # GitHub job max 6 jam; satu episode ~2-4 jam
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install system dependencies (headless Chrome + ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 libatspi2.0-0 libexpat1 libx11-6 libxcb1 libxext6 libxi6 libxtst6
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Render video
+        env:
+          VIDEO: ${{ inputs.video }}
+          REMOTION_LOOK: ${{ inputs.look }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.video }}-${{ inputs.look }}.mp4" --codec h264 --concurrency=2
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}-${{ inputs.look }}-${{ github.run_number }}
+          path: out/*.mp4
+          retention-days: 7
