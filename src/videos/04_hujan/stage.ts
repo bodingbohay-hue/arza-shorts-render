@@ -102,9 +102,9 @@ export function stage(f: number): Stage {
       // Kids stay on the LEFT half of the doorway; the camera dollies through the
       // RIGHT half (see takes.ts - the dolly runs early, 17-18.5s, while the kids
       // are still approaching the door, so the camera never meets them in it).
-      const a = moveTo(lf, [-1.0, 5.4], [-0.9, 3.0], 0, 90);
-      const d = moveTo(lf, [0.8, 5.6], [0.5, 3.3], 0, 90);
-      const m = moveTo(lf, [0.0, 5.5], [-0.4, 3.2], 0, 90);
+      const a = moveTo(lf, [-1.0, 5.4], [-0.55, 3.0], 0, 90);
+      const d = moveTo(lf, [0.8, 5.6], [0.65, 3.3], 0, 90);
+      const m = moveTo(lf, [0.0, 5.5], [-0.05, 3.2], 0, 90);
       const enter = [[0, 'walk', 'worried'], [90, 'tired', 'tired']] as [number, 'walk' | 'tired', 'worried' | 'tired'][];
       P.push(
         {p: [a[0], 0, a[1]], who: 'arza', pace: 1.6, gaze: [-2.4, 1.2, 1.6], ...seq(lf, enter)},

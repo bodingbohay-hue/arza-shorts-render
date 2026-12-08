@@ -21,18 +21,18 @@ const ALL4 = ['goldman', 'arza', 'dira', 'amira'];
 
 export const TAKES: Take[] = [
   {name: 'bola', why: 'kids playing ball in the street, sunny, WIDE: shop + street dominate (Arza lead)', keys: [
-    K(R.bola, LEAD, 'WS', 0, 5, 40, {push: 0.82, arc: 0}),
-    K(3, LEAD, 'WS', 5, 5, 40, {push: 0.82, move: 'arc', dur: 2})]},
+    K(R.bola, LEAD, 'WS', 0, 5, 40, {push: 0.95, arc: 0, sx: 0.25}),
+    K(3, LEAD, 'WS', 5, 5, 40, {push: 0.95, move: 'arc', dur: 2, sx: 0.25})]},
   {name: 'gelap', why: 'sky darkens, kids look up one by one; camera dips gently (el 3, dolly not arc) to the sky - el 1 put the camera at parked-car height (CAMIN)', keys: [
-    K(R.gelap, LEAD, 'WS', 2, 5, 40, {push: 0.82, arc: 0}),
-    K(7.5, LEAD, 'WS', 2, 5, 40, {push: 0.82, move: 'dolly', dur: 1.5}),
+    K(R.gelap, LEAD, 'WS', 2, 5, 40, {push: 0.95, arc: 0, sx: 0.25}),
+    K(7.5, LEAD, 'WS', 2, 5, 40, {push: 0.95, move: 'dolly', dur: 1.5, sx: 0.25}),
     K(9.5, LEAD, 'WS', 2, 6, 45, {push: 0.85, move: 'dolly', dur: 1.5})]},
   {name: 'hujan', why: 'heavy rain, kids run to the shop; whip at the first drop, push in to FS at the door', keys: [
     K(R.hujan, LEAD, 'WS', 0, 10, 45, {push: 0.82, arc: 0}),
     K(14.5, LEAD, 'FS', 0, 5, 40, {push: 1.0, move: 'dolly', dur: 1.5, roll: 1.5, roll1: 0})]},
   {name: 'toko', why: 'dolly THROUGH the open doorway EARLY (kids left half, camera right half, az 20) then MS inside as the kids enter toward the camera', keys: [
     K(R.toko, LEAD, 'WS', 0, 5, 45, {push: 0.82, arc: 0}),
-    K(18.5, KIDS, 'MS', 20, 5, 38, {push: 1.0, move: 'dolly', lead: 1.5, dur: 1.5})]},
+    K(18.5, ALL4, 'FS', 20, 8, 42, {push: 0.9, move: 'dolly', lead: 1.5, dur: 1.5})]},
   {name: 'masuk', why: 'Goldman walks over with towels and hands them out; single high MS (el 20) looking down on the handoff. The shop is too small for a distant MS/MCU (az 90/120 hit HATS, az 30 peeked through the door, az 150/180 put the camera in/behind the shelves or the counter)', keys: [
     K(R.masuk, ALL4, 'FS', 180, 12, 42, {push: 0.9})]},
   {name: 'cokelat', why: 'CU steaming cups -> MCU kids smiling at the camera, slow arc', keys: [
@@ -48,7 +48,7 @@ export const TAKES: Take[] = [
   {name: 'pelangi', why: 'rainbow appears; kids point up, Goldman in the doorway; WS hold (the dolly drove the low camera into a far car)', keys: [
     K(R.pelangi, LEAD, 'WS', 0, 2, 50, {push: 0.8, arc: 0, sx: 0.18})]},
   {name: 'teman', why: 'walking home under the rainbow, Goldman waving in the doorway (Arza lead)', keys: [
-    K(R.teman, LEAD, 'WS', 0, 6, 50, {push: 0.8, arc: 0, sx: 0.18})]},
+    K(R.teman, LEAD, 'WS', 0, 8, 50, {push: 0.9, arc: 0})]},
 ];
 
 /** static props (position + radius) for 'prop:name' subjects */
