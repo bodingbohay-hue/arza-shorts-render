@@ -9,7 +9,7 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'palm' | 'raise' | 'eat' | 'tosDira' | 'tosArza' | 'tosAmira';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -235,6 +235,33 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.lookY = 0.015; p.look = 0.4; p.brow = 0.015; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 4) / 8));
     return p;
   },
+  palm: (c) => {
+    // open right palm held up in FRONT OF THE CHEST (coin sits on it, readable);
+    // left arm relaxed at the side - never pointing across the body.
+    const p = idle(c), e = backOut(c.lf / 9);
+    p.aR = blendArm(p.aR, armIK(0.12, 0.34, 1), e); p.hR = 'open';
+    p.aL = blendArm(p.aL, [0.10, 0.10, 0], e); p.hL = 'open';
+    p.hd = 0.08; p.lookY = -0.018; p.sh = -0.018; return p;
+  },
+  eat: (c) => {
+    // holding a cone in the right fist up at chest height, left arm relaxed.
+    // Small bob toward the mouth; the cone prop anchors exactly on handR.
+    const p = idle(c), e = backOut(c.lf / 9), bob = 0.03 * Math.pow(pos(Math.sin(c.f * 0.16 + c.s)), 2);
+    p.aR = blendArm(p.aR, armIK(0.19, 0.29 + bob, 1), e); p.hR = 'fist';
+    p.aL = blendArm(p.aL, [0.10, 0.10, 0], e); p.hL = 'open';
+    p.hd = 0.05; return p;
+  },
+  raise: (c) => {
+    const p = idle(c), e = backOut(c.lf / 9);
+    p.aR = blendArm(p.aR, [2.45, -0.08, 0], e); p.hR = 'open'; p.aL = HIP_HAND;
+    p.hd = -0.04; p.lookY = 0.012; return p;
+  },
+  // three-way high-five: Dira's RIGHT hand and Amira's LEFT hand reach in to
+  // Arza's two raised hands above his head (row spacing 0.40 m, slight arm
+  // stretch st=1.3 so the palms genuinely meet - verified on stills).
+  tosDira: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.70, 0.05, 0], e); p.stR = 1.65; p.hR = 'open'; p.aL = [0.08, 0.05, 0]; p.hL = 'open'; p.tilt = -0.04; return p; },
+  tosArza: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.85, 0.05, 0], e); p.aL = blendArm(p.aL, [2.85, 0.05, 0], e); p.stR = 1.55; p.stL = 1.55; p.hR = 'open'; p.hL = 'open'; return p; },
+  tosAmira: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aL = blendArm(p.aL, [2.70, 0.05, 0], e); p.stL = 1.65; p.hL = 'open'; p.aR = [0.08, 0.05, 0]; p.hR = 'open'; p.tilt = 0.04; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }

@@ -8,7 +8,7 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'palm' | 'raise' | 'eat' | 'tosDira' | 'tosArza' | 'tosAmira';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -234,6 +234,39 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.lookY = 0.015; p.look = 0.4; p.brow = 0.015; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 4) / 8));
     return p;
   },
+  palm: (c) => {
+    // open right palm held up in FRONT OF THE CHEST (coin sits on it, readable);
+    // left arm relaxed at the side - never pointing across the body.
+    // NOTE armIK ty is height ABOVE HIPS: shoulder is SK.SY=0.375, so ty must be
+    // well below that (0.34 put the hand at the chin/shoulder - rejected still).
+    // ty 0.15 = mid-torso, forearm diagonal up, palm visibly under the coin.
+    const p = idle(c), e = backOut(c.lf / 9);
+    p.aR = blendArm(p.aR, armIK(0.10, 0.15, 1), e); p.hR = 'open';
+    p.aL = blendArm(p.aL, [0.10, 0.10, 0], e); p.hL = 'open';
+    p.hd = 0.08; p.lookY = -0.018; p.sh = -0.018; return p;
+  },
+  eat: (c) => {
+    // holding a cone in the right fist at chest height, left arm relaxed.
+    // ty is height above hips (shoulder 0.375): 0.29 put the fist at the chin
+    // with the arm pointing sideways - rejected still. 0.13 = fist at mid-chest,
+    // elbow bent down, cone gripped in front of the torso.
+    const p = idle(c), e = backOut(c.lf / 9), bob = 0.03 * Math.pow(pos(Math.sin(c.f * 0.16 + c.s)), 2);
+    p.aR = blendArm(p.aR, armIK(0.20, 0.13 + bob, 1), e); p.hR = 'fist';
+    p.aL = blendArm(p.aL, [0.10, 0.10, 0], e); p.hL = 'open';
+    p.hd = 0.05; return p;
+  },
+  raise: (c) => {
+    const p = idle(c), e = backOut(c.lf / 9);
+    p.aR = blendArm(p.aR, [2.45, -0.08, 0], e); p.hR = 'open'; p.aL = HIP_HAND;
+    p.hd = -0.04; p.lookY = 0.012; return p;
+  },
+  // three-way high-five: Dira's RIGHT hand and Amira's LEFT hand reach INWARD
+  // to Arza's two raised hands, meeting in the gaps between heads (row spacing
+  // 0.55 m in stage.ts). Arm angle ~2.55 rad = up-and-inward diagonal (2.70+
+  // was near-vertical: hands hovered over own heads, never met - rejected).
+  tosDira: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.55, 0.02, 0], e); p.stR = 1.75; p.hR = 'open'; p.aL = [0.08, 0.05, 0]; p.hL = 'open'; p.tilt = -0.04; return p; },
+  tosArza: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.80, 0.02, 0], e); p.aL = blendArm(p.aL, [2.80, 0.02, 0], e); p.stR = 1.60; p.stL = 1.60; p.hR = 'open'; p.hL = 'open'; return p; },
+  tosAmira: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aL = blendArm(p.aL, [2.55, 0.02, 0], e); p.stL = 1.75; p.hL = 'open'; p.aR = [0.08, 0.05, 0]; p.hR = 'open'; p.tilt = 0.04; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
