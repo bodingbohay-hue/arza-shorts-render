@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Render outputs
+out/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
