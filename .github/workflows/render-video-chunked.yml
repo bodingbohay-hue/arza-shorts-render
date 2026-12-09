@@ -1,0 +1,119 @@
+name: Render video chunked (PROTOTYPE - do not use for production yet)
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        required: true
+        type: string
+      composition:
+        required: true
+        default: Final720
+        type: string
+      look:
+        required: true
+        default: lite
+        type: choice
+        options: [lite, full]
+      total_frames:
+        description: Exact durationInFrames of the composition
+        required: true
+        type: number
+      chunks:
+        description: Parallel chunk jobs (recommended 6)
+        required: true
+        default: 6
+        type: number
+      concurrency:
+        description: Remotion browser tabs per runner (keep 2 until benchmarked)
+        required: true
+        default: 2
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-22.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      frames_per_chunk: ${{ steps.plan.outputs.frames_per_chunk }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        shell: bash
+        run: |
+          PLAN="$(node scripts/chunk-plan.mjs '${{ inputs.total_frames }}' '${{ inputs.chunks }}')"
+          echo "matrix=$(echo "$PLAN" | jq -c '{include: .plan}')" >> "$GITHUB_OUTPUT"
+          echo "frames_per_chunk=$(echo "$PLAN" | jq -r '.framesPerChunk')" >> "$GITHUB_OUTPUT"
+
+  render-chunk:
+    needs: prepare
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 libatspi2.0-0 libexpat1 libx11-6 libxcb1 libxext6 libxi6 libxtst6
+      - run: npm ci
+      - name: Render chunk
+        env:
+          VIDEO: ${{ inputs.video }}
+          REMOTION_LOOK: ${{ inputs.look }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts '${{ inputs.composition }}' 'out/chunk-${{ matrix.index }}.ts' \
+            --codec=h264-ts \
+            --for-seamless-aac-concatenation \
+            --frames='${{ matrix.start }}-${{ matrix.end }}' \
+            --concurrency='${{ inputs.concurrency }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: out/chunk-${{ matrix.index }}.ts
+          retention-days: 1
+
+  merge:
+    needs: [prepare, render-chunk]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: Combine chunks
+        run: |
+          mkdir -p out
+          node scripts/combine-chunks.mjs chunks 'out/${{ inputs.video }}-${{ inputs.look }}.mp4' \
+            '${{ needs.prepare.outputs.frames_per_chunk }}' '${{ inputs.total_frames }}'
+      - name: Verify frame count and duration
+        shell: bash
+        run: |
+          FRAMES="$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 'out/${{ inputs.video }}-${{ inputs.look }}.mp4')"
+          test "$FRAMES" = '${{ inputs.total_frames }}'
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 'out/${{ inputs.video }}-${{ inputs.look }}.mp4'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}-${{ inputs.look }}-chunked-${{ github.run_number }}
+          path: out/*.mp4
+          retention-days: 7
