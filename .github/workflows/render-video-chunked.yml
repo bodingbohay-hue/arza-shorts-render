@@ -1,0 +1,181 @@
+# Render video chunked — Arza Shorts (Remotion, GitHub Actions)
+#
+# Jalur produksi cepat: 6 chunk paralel, audio AAC terpisah per chunk,
+# lalu digabung dengan combineChunks(). Sudah lulus crosscheck terpisah
+# (frame/durasi/seam/drift audio/loudness/SSIM/rerun chunk gagal).
+# Workflow lama "Render video" (render-video.yml) tetap tersedia sebagai
+# fallback single-render bila jalur chunked bermasalah.
+#
+# Cara pakai: Actions > "Render video chunked" > Run workflow. Isi folder
+# video, composition, look, dan total_frames persis durationInFrames
+# composition tersebut. Hasil MP4 final ada di Artifacts job merge.
+
+name: Render video chunked
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video folder under src/videos (e.g. 08_papan_miring)"
+        required: true
+        type: string
+      composition:
+        description: "Composition ID (Video = 1080x1920, Preview = 540x960, Final720 = 720x1280)"
+        required: true
+        default: "Final720"
+        type: string
+      look:
+        description: "Look tier (lite or full)"
+        required: true
+        default: "lite"
+        type: choice
+        options:
+          - lite
+          - full
+      total_frames:
+        description: "Exact durationInFrames of the composition"
+        required: true
+        type: number
+      chunks:
+        description: "Parallel chunk jobs (recommended 6)"
+        required: true
+        default: 6
+        type: number
+      concurrency:
+        description: "Remotion browser tabs per runner (keep 2)"
+        required: true
+        default: 2
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-22.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      frames_per_chunk: ${{ steps.plan.outputs.frames_per_chunk }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - id: plan
+        name: Plan chunks
+        shell: bash
+        env:
+          TOTAL_FRAMES: ${{ inputs.total_frames }}
+          CHUNKS: ${{ inputs.chunks }}
+        run: |
+          PLAN="$(node scripts/chunk-plan.mjs "$TOTAL_FRAMES" "$CHUNKS")"
+          echo "matrix=$(echo "$PLAN" | jq -c '{include: .plan}')" >> "$GITHUB_OUTPUT"
+          echo "frames_per_chunk=$(echo "$PLAN" | jq -r '.framesPerChunk')" >> "$GITHUB_OUTPUT"
+
+  render-chunk:
+    needs: prepare
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install system dependencies (headless Chrome + ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 libatspi2.0-0 libexpat1 libx11-6 libxcb1 libxext6 libxi6 libxtst6
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Render chunk with separate audio
+        env:
+          VIDEO: ${{ inputs.video }}
+          REMOTION_LOOK: ${{ inputs.look }}
+          COMPOSITION: ${{ inputs.composition }}
+          TOTAL_FRAMES: ${{ inputs.total_frames }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+          CHUNK_INDEX: ${{ matrix.index }}
+          CHUNK_START: ${{ matrix.start }}
+          CHUNK_END: ${{ matrix.end }}
+        run: |
+          mkdir -p out
+          node scripts/render-chunk.mjs "$COMPOSITION" "$CHUNK_START" "$CHUNK_END" \
+            "$TOTAL_FRAMES" "$CONCURRENCY" \
+            "out/chunk-${CHUNK_INDEX}.ts" "out/chunk-${CHUNK_INDEX}.aac"
+          ffprobe -v error -show_entries stream=codec_type,codec_name,duration -of csv=p=0 "out/chunk-${CHUNK_INDEX}.ts"
+          ffprobe -v error -show_entries stream=codec_type,codec_name,duration -of csv=p=0 "out/chunk-${CHUNK_INDEX}.aac"
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: |
+            out/chunk-${{ matrix.index }}.ts
+            out/chunk-${{ matrix.index }}.aac
+          retention-days: 1
+
+  merge:
+    needs: [prepare, render-chunk]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Combine chunks
+        env:
+          VIDEO: ${{ inputs.video }}
+          LOOK: ${{ inputs.look }}
+          FRAMES_PER_CHUNK: ${{ needs.prepare.outputs.frames_per_chunk }}
+          TOTAL_FRAMES: ${{ inputs.total_frames }}
+        run: |
+          mkdir -p out
+          node scripts/combine-chunks.mjs chunks "out/${VIDEO}-${LOOK}.mp4" \
+            "$FRAMES_PER_CHUNK" "$TOTAL_FRAMES"
+
+      - name: Verify frame count and duration
+        shell: bash
+        env:
+          VIDEO: ${{ inputs.video }}
+          LOOK: ${{ inputs.look }}
+          TOTAL_FRAMES: ${{ inputs.total_frames }}
+        run: |
+          FRAMES="$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "out/${VIDEO}-${LOOK}.mp4")"
+          echo "frames=$FRAMES expected=$TOTAL_FRAMES"
+          test "$FRAMES" = "$TOTAL_FRAMES"
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 "out/${VIDEO}-${LOOK}.mp4"
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}-${{ inputs.look }}-chunked-${{ github.run_number }}
+          path: out/*.mp4
+          retention-days: 7
