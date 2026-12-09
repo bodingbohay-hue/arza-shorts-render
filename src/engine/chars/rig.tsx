@@ -8,7 +8,7 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'palm' | 'raise' | 'eat' | 'tosDira' | 'tosArza' | 'tosAmira';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'palm' | 'raise' | 'eat' | 'tosDira' | 'tosArza' | 'tosAmira' | 'carry' | 'carryWalk' | 'bend' | 'stepFreeze' | 'guard';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -267,6 +267,14 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   tosDira: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.55, 0.02, 0], e); p.stR = 1.75; p.hR = 'open'; p.aL = [0.08, 0.05, 0]; p.hL = 'open'; p.tilt = -0.04; return p; },
   tosArza: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.80, 0.02, 0], e); p.aL = blendArm(p.aL, [2.80, 0.02, 0], e); p.stR = 1.60; p.stL = 1.60; p.hR = 'open'; p.hL = 'open'; return p; },
   tosAmira: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aL = blendArm(p.aL, [2.55, 0.02, 0], e); p.stL = 1.75; p.hL = 'open'; p.aR = [0.08, 0.05, 0]; p.hR = 'open'; p.tilt = 0.04; return p; },
+  // kantong-sobek acts: carry a box/bag with both hands in front of the belly,
+  // bend down to pick something up, freeze mid-step with one foot raised,
+  // guard with both hands open and low like a fence.
+  carry: (c) => { const p = idle(c), e = backOut(c.lf / 9); p.aL = blendArm(p.aL, armIK(0.24, 0.02, 1), e); p.aR = blendArm(p.aR, armIK(0.24, 0.02, 1), e); p.hL = p.hR = 'open'; p.hd = 0.04; return p; },
+  carryWalk: (c) => { const p = walk(c, 0.7); p.aL = armIK(0.24, 0.02, 1); p.aR = armIK(0.24, 0.02, 1); p.hL = p.hR = 'open'; p.hd = 0.03; return p; },
+  bend: (c) => { const p = idle(c), e = sm(c.lf / 12); p.tsy = 1 - 0.16 * e; p.hy = -0.10 * e; p.hd = 0.22 * e; p.sh = -0.05 * e; p.aL = blendArm(p.aL, armIK(0.16, -0.28, 1), e); p.aR = blendArm(p.aR, armIK(0.16, -0.28, 1), e); p.hL = p.hR = 'open'; p.lL = [0.10, 0, 0, 0.10 * e]; p.lR = [0.10, 0, 0, 0.10 * e]; return p; },
+  stepFreeze: (c) => { const p = idle(c), e = backOut(c.lf / 7); p.lR = [0.10, 0, 0, 0.62 * e]; p.lL = [0.05, 0, 0, 0]; p.aL = blendArm(p.aL, [0.85, 0.25, 0], e); p.aR = blendArm(p.aR, [0.85, 0.25, 0], e); p.hL = p.hR = 'open'; p.tilt = -0.05 * e; p.hd = 0.10 * e; p.lookY = -0.02; return p; },
+  guard: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aL = blendArm(p.aL, [0.62, 0.55, 0], e); p.aR = blendArm(p.aR, [0.62, 0.55, 0], e); p.hL = p.hR = 'open'; p.lL = [0.14, 0, 0, 0]; p.lR = [0.14, 0, 0, 0]; p.hd = 0.06; return p; },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
