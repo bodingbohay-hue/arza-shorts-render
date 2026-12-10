@@ -113,3 +113,24 @@ Kembalian/Label yang ditahan karena konflik moral banyak berhenti:
    merah beda dari kuning/hijau/ungu, siluet BW gaun+cloche dewasa
    beda dari cap Arza, cloche anak Dira, sanggul Amira; tidak lagi
    fedora+suit mirip Goldman.
+
+## Perbaikan pra-upload 2026-12-10
+Hook/beat akhir didekatkan (sy 0,21 -> 0,06/0,03, tableau akhir dirapatkan,
+cart sc 1,35), tali merah diganti ring+strip melilit roda depan (bukan
+gumpalan torus), aksi jongkok/angkat/buang ditegaskan, sign jendela kanan
+ditutup panel polos agar tidak terpotong mengganggu. Narasi/sinkron tetap.
+Gates PASS hard=0 waived=0 warnings=0. Proof fix:
+~/workspace/stickman-stills/12-keranjang-nyangkut-fix/ (key01/key09 dicek mata).
+Render chunked ulang run 48463039699, commit 112d1e1. Belum upload.
+
+## Perbaikan CLOSE nyata 2026-12-10 (cek strip Pain)
+Strip fix sebelumnya masih jalan kosong dominan, karakter/keranjang
+kecil, tali kecil. Kamera diganti FS -> MCU/MS per beat (hook/dorong/
+tali/angkat/lepas MCU, jalan/buang MS, payoff/CTA MCU tanpa pull-back),
+sy negatif menurunkan subjek, push/pull TOTAL 1 (push-in lepas saja).
+Tali roda diganti 5 ring merah besar bercelah (radius 0,13, tube
+0,026) + ekor, terbaca sebagai lilitan, bukan gumpalan. Tableau akhir
+dirapatkan. Gates PASS hard=0 waived=0 warnings=5 (EDGE Amira 5 frame
+beat jalan). Proof: ~/workspace/stickman-stills/12-keranjang-nyangkut-close5/
+(beat01/03) + close3 beat08 payoff + close4 beat02. Render ulang
+chunked, belum upload.

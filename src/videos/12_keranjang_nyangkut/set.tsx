@@ -55,14 +55,14 @@ const Bin: React.FC<{lidBounce: number}> = ({lidBounce}) => (
  *  + ekor strip saat ditarik/dibawa. Bukan gumpalan torus besar. */
 const Tali: React.FC<{pos: V3; scale: number; stretch: number}> = ({pos, scale, stretch}) => (
   <group position={pos} scale={[scale, scale, scale]}>
-    {[-0.035, 0, 0.035].map((dz, i) => (
+    {[-0.055, -0.028, 0, 0.028, 0.055].map((dz, i) => (
       <mesh key={i} position={[0, 0, dz]} rotation={[0.15, -0.35, 0.1]} material={i === 1 ? taliMat : taliDMat} castShadow>
-        <torusGeometry args={[0.062, 0.016, 8, 24]} />
+        <torusGeometry args={[0.10, 0.030, 8, 24]} />
       </mesh>
     ))}
     <mesh position={[0.15 + stretch * 0.18, -0.02, 0.05 + stretch * 0.06]}
       rotation={[0, -0.5, -0.3 - stretch * 0.3]} material={taliMat} castShadow>
-      <boxGeometry args={[0.24 + stretch * 0.38, 0.04, 0.014]} />
+      <boxGeometry args={[0.30 + stretch * 0.42, 0.065, 0.02]} />
     </mesh>
   </group>
 );
@@ -70,20 +70,15 @@ const Tali: React.FC<{pos: V3; scale: number; stretch: number}> = ({pos, scale, 
 /** tiga ring merah rapat di ban roda depan kanan cart (koordinat lokal
  *  wrapper cart: roda [0.26,0.055,-0.2] x skala cart 0,8125). */
 const TaliRoda: React.FC<{amount: number}> = ({amount}) => amount <= 0.02 ? null : (
-  <group position={[0.228, 0.048, -0.176]} scale={[amount, amount, amount]}>
-    {[-0.03, 0, 0.03].map((dz, i) => (
+  <group position={[0.19, 0.048, -0.176]} scale={[amount, amount, amount]}>
+    {[-0.12, -0.06, 0, 0.06, 0.12].map((dz, i) => (
       <mesh key={i} position={[0, 0, dz]} material={i === 1 ? taliMat : taliDMat} castShadow>
-        <torusGeometry args={[0.105, 0.028, 8, 28]} />
+        <torusGeometry args={[0.13, 0.026, 8, 28]} />
       </mesh>
     ))}
     <mesh position={[0.045, -0.035, 0.045]} rotation={[0, -0.6, -0.7]} material={taliMat} castShadow>
-      <boxGeometry args={[0.22, 0.042, 0.014]} />
+      <boxGeometry args={[0.34, 0.04, 0.016]} />
     </mesh>
-    {[-0.055, 0, 0.055].map((dx, i) => (
-      <mesh key={'v' + i} position={[dx, 0.01, 0.055]} rotation={[0, 0, dx * 3]} material={i === 1 ? taliMat : taliDMat} castShadow>
-        <boxGeometry args={[0.034, 0.19, 0.016]} />
-      </mesh>
-    ))}
   </group>
 );
 
@@ -131,7 +126,7 @@ export const SetAfter: React.FC<P> = ({d, f}) => {
         <TaliRoda amount={ps.taliWheel} />
         {oranges.map((o, i) => (
           <mesh key={i} position={[o[0] + ps.orangeShift * (i - 1), o[1], o[2]]} material={orangeMat} castShadow>
-            <sphereGeometry args={[0.055, 14, 11]} />
+            <sphereGeometry args={[0.065, 14, 11]} />
           </mesh>
         ))}
       </group>

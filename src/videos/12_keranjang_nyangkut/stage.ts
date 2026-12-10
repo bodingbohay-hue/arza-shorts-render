@@ -64,8 +64,8 @@ function arzaPos(shot: string, lf: number): XZ {
     case 'lepas': return path(lf, [[0, -0.25, 5.18], [142, -0.25, 5.18], [180, -0.42, 4.38]]);
     case 'jalan': return path(lf, [[0, -0.42, 4.38], [30, 0.08, 4.25], [80, 0.34, 4.45], [135, 0.72, 4.98], [150, 0.72, 4.98]]);
     case 'buang': return path(lf, [[0, 0.72, 4.98], [45, 0.78, 5.28], [150, 0.78, 5.32]]);
-    case 'payoff': return moveTo(lf, [0.78, 5.32], [0.48, 5.68], 0, 45);
-    case 'cta': return [0.48, 5.68];
+    case 'payoff': return moveTo(lf, [0.78, 5.32], [0.55, 5.70], 0, 45);
+    case 'cta': return [0.55, 5.70];
     default: return [-0.30, 4.02];
   }
 }
@@ -78,8 +78,8 @@ function diraPos(shot: string, lf: number): XZ {
     case 'lepas': return path(lf, [[0, 0.76, 5.04], [20, 0.76, 5.04], [110, 0.92, 5.20], [135, 0.98, 5.26], [180, 0.98, 5.26]]);
     case 'jalan': return path(lf, [[0, 0.98, 5.26], [70, 1.22, 5.62], [135, 1.76, 6.06], [150, 1.76, 6.06]]);
     case 'buang': return path(lf, [[0, 1.76, 6.06], [35, 1.90, 6.04], [70, 1.84, 5.78], [150, 1.84, 5.78]]);
-    case 'payoff': return moveTo(lf, [1.84, 5.78], [1.76, 5.98], 5, 55);
-    case 'cta': return [1.76, 5.98];
+    case 'payoff': return moveTo(lf, [1.84, 5.78], [1.70, 6.02], 5, 55);
+    case 'cta': return [1.70, 6.02];
     default: return [1.38, 5.38];
   }
 }
@@ -92,8 +92,8 @@ function amiraPos(shot: string, lf: number): XZ {
     case 'lepas': return path(lf, [[0, -0.86, 4.92], [135, -0.86, 4.92], [155, -0.88, 5.02], [180, -0.88, 5.02]]);
     case 'jalan': return moveTo(lf, [-1.0, 5.0], [-0.66, 5.48], 10, 80);
     case 'buang': return moveTo(lf, [-0.66, 5.48], [-0.20, 5.58], 15, 85);
-    case 'payoff': return moveTo(lf, [-0.20, 5.58], [0.14, 5.76], 0, 45);
-    case 'cta': return [0.14, 5.76];
+    case 'payoff': return moveTo(lf, [-0.20, 5.58], [0.18, 5.78], 0, 45);
+    case 'cta': return [0.18, 5.78];
     default: return [-1.08, 5.48];
   }
 }
@@ -106,8 +106,8 @@ function guestPos(shot: string, lf: number): XZ {
     case 'lepas': return path(lf, [[0, 0.66, 3.86], [135, 0.66, 3.86], [160, 0.70, 4.12], [180, 0.70, 4.12]]);
     case 'jalan': return path(lf, [[0, 0.70, 4.12], [80, 0.82, 4.32], [120, 0.86, 5.38], [150, 1.02, 5.72]]);
     case 'buang': return moveTo(lf, [1.02, 5.72], [1.18, 6.04], 10, 110);
-    case 'payoff': return moveTo(lf, [1.18, 6.04], [1.08, 5.92], 0, 45);
-    case 'cta': return [1.08, 5.92];
+    case 'payoff': return moveTo(lf, [1.18, 6.04], [1.02, 5.95], 0, 45);
+    case 'cta': return [1.02, 5.95];
     default: return [0.88, 3.72];
   }
 }
