@@ -71,7 +71,7 @@ function arzaPos(shot: string, lf: number): XZ {
 }
 function diraPos(shot: string, lf: number): XZ {
   switch (shot) {
-    case 'nyangkut': return moveTo(lf, [1.12, 5.30], [0.88, 5.16], 15, 65);
+    case 'nyangkut': return moveTo(lf, [1.00, 5.52], [0.88, 5.16], 15, 65); // awal dirapatkan (hook detik pertama dekat, fix 2026-12-10)
     case 'dorong': return moveTo(lf, [0.88, 5.16], [0.80, 5.08], 25, 80);
     case 'tali': return moveTo(lf, [0.80, 5.08], [0.70, 4.98], 0, 40);
     case 'angkat': return moveTo(lf, [0.70, 4.98], [0.76, 5.04], 60, 120);
@@ -85,7 +85,7 @@ function diraPos(shot: string, lf: number): XZ {
 }
 function amiraPos(shot: string, lf: number): XZ {
   switch (shot) {
-    case 'nyangkut': return moveTo(lf, [-0.92, 5.38], [-0.78, 5.24], 20, 70);
+    case 'nyangkut': return moveTo(lf, [-0.80, 5.58], [-0.78, 5.24], 20, 70); // awal dirapatkan (hook detik pertama dekat, fix 2026-12-10)
     case 'dorong': return moveTo(lf, [-0.78, 5.24], [-0.64, 5.12], 35, 95);
     case 'tali': return moveTo(lf, [-0.64, 5.12], [-0.82, 5.28], 10, 70);
     case 'angkat': return moveTo(lf, [-0.82, 5.28], [-1.04, 4.88], 25, 85);
