@@ -134,3 +134,28 @@ dirapatkan. Gates PASS hard=0 waived=0 warnings=5 (EDGE Amira 5 frame
 beat jalan). Proof: ~/workspace/stickman-stills/12-keranjang-nyangkut-close5/
 (beat01/03) + close3 beat08 payoff + close4 beat02. Render ulang
 chunked, belum upload.
+
+## Perbaikan hook detik pertama 2026-12-10 (cek ulang file final)
+Cek ulang Pain atas file final menemukan t=0,5/1,0 masih jauh
+(karakter kecil, trotoar/jalan kosong dominan, tali kecil), baru
+mendekat t=2-5; proof beat01 lama ternyata sampel akhir beat 1.
+Penyebab: subjek solver HOOK (Amira/Arza/Dira/cart) sebarannya lebar
+di awal + push 1,08 oleh engine CREEP 2,5 menjadi zoom bertahap.
+Perbaikan: beat nyangkut+dorong MCU -> ECU, HOOK_CLOSE push 1,0
+(tanpa creep) sy -0,38, sx hook -0,01; posisi awal Amira
+[-0,92,5,38] -> [-0,80,5,58] dan Dira [1,12,5,30] -> [1,00,5,52]
+(sebaran 2,04 -> 1,80 m, akhir beat/kontinuitas tetap, jarak tempuh
+tetap nyata). Subjek solver tetap HOOK, tidak ada pemain terpotong.
+Cerita, durasi 43 dtk, narasi/audio, sinkron, judul/paket upload
+tidak diubah. Push/pull total tetap 1 (push-in lepas).
+Gates PASS hard=0 waived=0 warnings=5 (EDGE Amira 5 frame beat
+jalan, sama seperti sebelumnya). Proof t=0,5/1/2/5 + transisi
+f89/91, f267/273: ~/workspace/stickman-stills/12-keranjang-nyangkut-hookfix3/
+dicek mata: cart+Arza+tali merah besar terbaca sejak t=0,5, trotoar
+tidak dominan, caption di trotoar, distinctness warna/siluet lolos.
+Status saat catatan ini ditulis: kode tersinkron dua salinan dan
+ter-commit lokal di repo render; render ulang chunked + penggantian
+file final BELUM dilakukan (push GitHub terblokir di sesi persiapan),
+jadi ~/workspace/episode-keranjang-nyangkut.mp4 masih versi lama.
+Belum upload; slot upload sore 18.05 WIB tetap menunjuk file itu,
+jadi render ulang wajib selesai sebelum slot tersebut.
