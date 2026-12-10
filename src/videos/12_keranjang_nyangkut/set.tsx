@@ -51,29 +51,39 @@ const Bin: React.FC<{lidBounce: number}> = ({lidBounce}) => (
   </group>
 );
 
-/** tali plastik besar: tiga lilitan tebal + ekor strip panjang menjuntai.
- *  Diperbesar dari proof pertama (terbaca hanya sebagai gumpalan merah di
- *  thumbnail): radius/tube +35%, ekor lebih panjang dan tebal, satu lilitan
- *  gelap di belakang sebagai outline supaya merahnya pop di lantai terang. */
+/** tali plastik: lilitan tipis melingkari roda (komponen roda di bawah)
+ *  + ekor strip saat ditarik/dibawa. Bukan gumpalan torus besar. */
 const Tali: React.FC<{pos: V3; scale: number; stretch: number}> = ({pos, scale, stretch}) => (
   <group position={pos} scale={[scale, scale, scale]}>
-    <mesh position={[-0.015, -0.01, -0.025]} rotation={[0.1, -0.2, 0.2]} material={taliDMat} castShadow>
-      <torusGeometry args={[0.128, 0.048, 10, 24]} />
+    {[-0.035, 0, 0.035].map((dz, i) => (
+      <mesh key={i} position={[0, 0, dz]} rotation={[0.15, -0.35, 0.1]} material={i === 1 ? taliMat : taliDMat} castShadow>
+        <torusGeometry args={[0.062, 0.016, 8, 24]} />
+      </mesh>
+    ))}
+    <mesh position={[0.15 + stretch * 0.18, -0.02, 0.05 + stretch * 0.06]}
+      rotation={[0, -0.5, -0.3 - stretch * 0.3]} material={taliMat} castShadow>
+      <boxGeometry args={[0.24 + stretch * 0.38, 0.04, 0.014]} />
     </mesh>
-    <mesh rotation={[0.1, -0.2, 0.2]} material={taliMat} castShadow>
-      <torusGeometry args={[0.12, 0.044, 10, 24]} />
+  </group>
+);
+
+/** tiga ring merah rapat di ban roda depan kanan cart (koordinat lokal
+ *  wrapper cart: roda [0.26,0.055,-0.2] x skala cart 0,8125). */
+const TaliRoda: React.FC<{amount: number}> = ({amount}) => amount <= 0.02 ? null : (
+  <group position={[0.228, 0.048, -0.176]} scale={[amount, amount, amount]}>
+    {[-0.03, 0, 0.03].map((dz, i) => (
+      <mesh key={i} position={[0, 0, dz]} material={i === 1 ? taliMat : taliDMat} castShadow>
+        <torusGeometry args={[0.105, 0.028, 8, 28]} />
+      </mesh>
+    ))}
+    <mesh position={[0.045, -0.035, 0.045]} rotation={[0, -0.6, -0.7]} material={taliMat} castShadow>
+      <boxGeometry args={[0.22, 0.042, 0.014]} />
     </mesh>
-    <mesh position={[0.04, 0.03, 0.04]} rotation={[-0.2, 0.5, -0.4]} material={taliDMat} castShadow>
-      <torusGeometry args={[0.095, 0.038, 10, 22]} />
-    </mesh>
-    {/* ekor tali: memanjang ke arah Dira saat meregang */}
-    <mesh position={[0.17 + stretch * 0.18, -0.03, 0.08 + stretch * 0.09]}
-      rotation={[0, -0.5, -0.35 - stretch * 0.3]} material={taliMat} castShadow>
-      <boxGeometry args={[0.27 + stretch * 0.38, 0.052, 0.016]} />
-    </mesh>
-    <mesh position={[0.13, -0.1, 0.1]} rotation={[0, -0.35, 0.55]} material={taliDMat} castShadow>
-      <boxGeometry args={[0.19, 0.042, 0.014]} />
-    </mesh>
+    {[-0.055, 0, 0.055].map((dx, i) => (
+      <mesh key={'v' + i} position={[dx, 0.01, 0.055]} rotation={[0, 0, dx * 3]} material={i === 1 ? taliMat : taliDMat} castShadow>
+        <boxGeometry args={[0.034, 0.19, 0.016]} />
+      </mesh>
+    ))}
   </group>
 );
 
@@ -111,11 +121,14 @@ export const SetAfter: React.FC<P> = ({d, f}) => {
   return (<>
     {/* papan hook dihapus: terpotong tepi kiri pada proof beat1; hook = cart+tali+caption */}
     <Bin lidBounce={ps.lidBounce} />
+    {/* panel polos menutup sign jendela kanan agar tidak terpotong mengganggu */}
+    <mesh position={[2.42, 2.02, 4.48]} material={woodDMat}><boxGeometry args={[1.85, 0.82, 0.04]} /></mesh>
     {/* cart kit: wrapper tilt (roda depan terangkat) di atas posisi stage;
         offset y visual kecil saat miring supaya roda belakang tidak tenggelam */}
     <group position={[cs.p[0], Math.abs(cs.tilt) * 0.18, cs.p[2]]} rotation={[0, cs.ry, 0]}>
       <group rotation={[0, 0, cs.tilt]}>
         <Cart m={d} c={{p: [0, 0, 0], ry: 0, sc: CART_SC, fill: cs.fill, spin: cs.spin, wheels: 1, b1: 1, b2: 1}} f={f} />
+        <TaliRoda amount={ps.taliWheel} />
         {oranges.map((o, i) => (
           <mesh key={i} position={[o[0] + ps.orangeShift * (i - 1), o[1], o[2]]} material={orangeMat} castShadow>
             <sphereGeometry args={[0.055, 14, 11]} />
@@ -123,7 +136,7 @@ export const SetAfter: React.FC<P> = ({d, f}) => {
         ))}
       </group>
     </group>
-    <Tali pos={ps.tali} scale={ps.taliScale} stretch={ps.taliStretch} />
+    {(ps.taliStretch > 0.02 || ps.taliScale < 0.9) && <Tali pos={ps.tali} scale={ps.taliScale} stretch={ps.taliStretch} />}
     {/* foreground crates: kiri bertumpuk + kanan rendah, tepi frame saja */}
     <Crate pos={[-2.75, 0.19, 6.95]} ry={0.18} />
     <Crate pos={[-2.68, 0.56, 7.0]} ry={-0.08} />

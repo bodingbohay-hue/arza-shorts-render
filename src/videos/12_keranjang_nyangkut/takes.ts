@@ -13,34 +13,34 @@ import {SHOT_REAL as R} from './timeline';
 const CORE = ['arza', 'dira', 'amira', 'woman', 'cart:0'];
 const ALL = CORE; // sign sengaja di luar frame (sy 0,21), bukan terpotong sebagian
 const STILL = {arc: 0, settle: [0, 0.01] as [number, number], push: 1.02};
-const CLOSE = {...STILL, push: 1.06, sx: -0.02, sy: 0.21, smooth: 0};
-const CLOSE_IN = {...CLOSE, push: 1.12};
+const CLOSE = {...STILL, push: 1.06, sx: 0, sy: 0.06, smooth: 0};
+const CLOSE_IN = {...CLOSE, push: 1.06, sy: 0.03};
 
 export const TAKES: Take[] = [
   {name: 'nyangkut', why: 'hook elevasi rendah sudut HATS: cart diagonal menghalangi pintu, tamu terjebak di dalam, statis', keys: [
-    K(R.nyangkut, CORE, 'FS', -10, 5, 40, {...CLOSE})]},
+    K(R.nyangkut, CORE, 'FS', -11, 4, 40, {...CLOSE})]},
   {name: 'dorong', why: 'statis sudut berlawanan lebih tinggi: dua dorongan gagal + tamu coba menyelinap', keys: [
-    K(R.dorong, CORE, 'FS', -7, 6, 40, {...CLOSE})]},
+    K(R.dorong, CORE, 'FS', -9, 5, 40, {...CLOSE})]},
   {name: 'tali', why: 'pan pendek mengikuti Dira berjongkok ke roda, elevasi rendah tali terbaca', keys: [
-    K(R.tali, CORE, 'FS', -12, 4, 40, {...CLOSE}),
-    K(15, CORE, 'FS', -9, 5, 40, {...CLOSE, move: 'pan', lead: 5, dur: 5})]},
+    K(R.tali, CORE, 'FS', -12, 3, 40, {...CLOSE}),
+    K(15, CORE, 'FS', -10, 4, 40, {...CLOSE, move: 'pan', lead: 5, dur: 5})]},
   {name: 'angkat', why: 'arc kecil mengikuti Arza memutar ke depan cart, cart miring terangkat', keys: [
-    K(R.angkat, CORE, 'FS', -9, 5, 40, {...CLOSE}),
-    K(21, CORE, 'FS', -13, 6, 40, {...CLOSE, move: 'arc', lead: 5, dur: 5})]},
+    K(R.angkat, CORE, 'FS', -6, 4, 40, {...CLOSE}),
+    K(21, CORE, 'FS', -9, 5, 40, {...CLOSE, move: 'arc', lead: 5, dur: 5})]},
   {name: 'lepas', why: 'push-in SATU dari dua: tali meregang lalu terlepas, cart melonjak', keys: [
-    K(R.lepas, CORE, 'FS', -13, 6, 40, {...CLOSE}),
-    K(27, CORE, 'FS', -11, 5, 40, {...CLOSE_IN, move: 'dolly', lead: 5.5, dur: 5.5})]},
+    K(R.lepas, CORE, 'FS', -9, 5, 40, {...CLOSE}),
+    K(27, CORE, 'FS', -11, 4, 40, {...CLOSE_IN, move: 'dolly', lead: 5.5, dur: 5.5})]},
   {name: 'jalan', why: 'pan mengikuti cart meluncur keluar + tamu keluar pintu (payoff visual)', keys: [
-    K(R.jalan, CORE, 'FS', -11, 5, 40, {...CLOSE_IN}),
-    K(32, CORE, 'FS', -6, 6, 40, {...CLOSE_IN, move: 'pan', lead: 4.5, dur: 4.5})]},
+    K(R.jalan, CORE, 'FS', -11, 4, 40, {...CLOSE_IN}),
+    K(32, CORE, 'FS', -8, 5, 40, {...CLOSE_IN, move: 'pan', lead: 4.5, dur: 4.5})]},
   {name: 'buang', why: 'pan pelan mengikuti Dira membuang tali ke bin arah HATS', keys: [
-    K(R.buang, CORE, 'FS', -6, 6, 40, {...CLOSE_IN}),
-    K(37, CORE, 'FS', -10, 7, 40, {...CLOSE_IN, move: 'pan', lead: 4.5, dur: 4.5})]},
+    K(R.buang, CORE, 'FS', -8, 5, 40, {...CLOSE_IN}),
+    K(37, CORE, 'FS', -10, 5, 40, {...CLOSE_IN, move: 'pan', lead: 4.5, dur: 4.5})]},
   {name: 'payoff', why: 'pull-back KEDUA dari dua (kecil): pintu bebas, cart rapi, tableau moral tetap dekat', keys: [
-    K(R.payoff, ALL, 'FS', -10, 7, 40, {...CLOSE_IN}),
-    K(40, ALL, 'FS', -8, 7, 40, {...CLOSE, push: 1.07, move: 'dolly', lead: 3, dur: 3})]},
+    K(R.payoff, ALL, 'FS', -10, 5, 40, {...CLOSE_IN}),
+    K(40, ALL, 'FS', -8, 5, 40, {...CLOSE, push: 1.06, sx: -0.07, sy: 0.04, move: 'dolly', lead: 3, dur: 3})]},
   {name: 'cta', why: 'statis sama framing akhir payoff: loop pintu bebas vs terhalang di awal + CTA', keys: [
-    K(R.cta, ALL, 'FS', -8, 7, 40, {...CLOSE, push: 1.07})]},
+    K(R.cta, ALL, 'FS', -8, 5, 40, {...CLOSE, push: 1.06, sx: -0.07, sy: 0.04})]},
 ];
 
 export const PROPS: Props = {

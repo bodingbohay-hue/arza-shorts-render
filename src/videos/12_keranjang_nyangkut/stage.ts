@@ -47,12 +47,12 @@ const path = (lf: number, pts: [number, number, number][]): XZ => {
   return [last[1], last[2]];
 };
 
-export const CART_SC = 1.25;
-export const BIN: XZ = [2.78, 5.30];
+export const CART_SC = 1.35;
+export const BIN: XZ = [2.02, 5.42];
 const CART0: XZ = [0.15, 4.62];           // nyangkut di ambang pintu
 const CART_LURCH: XZ = [0.20, 4.80];      // sesudah tali terlepas
-const CART_PARK: XZ = [2.0, 5.58];        // parkir rapi arah HATS
-const WHEEL: V3 = [0.34, 0.15, 4.82];     // roda depan kanan; tali digeser sedikit ke depan/atas roda agar lilitan terbaca, tidak tenggelam di lantai
+const CART_PARK: XZ = [1.52, 5.48];        // parkir rapi arah HATS
+const WHEEL: V3 = [0.40, 0.07, 4.83];     // roda depan kanan; tali digeser sedikit ke depan/atas roda agar lilitan terbaca, tidak tenggelam di lantai
 
 // ---------- posisi karakter per beat (kontinuitas batas beat) ----------
 function arzaPos(shot: string, lf: number): XZ {
@@ -60,40 +60,40 @@ function arzaPos(shot: string, lf: number): XZ {
     case 'nyangkut': return moveTo(lf, [-0.30, 4.02], [-0.28, 4.10], 8, 60);
     case 'dorong': return path(lf, [[0, -0.28, 4.10], [35, -0.27, 4.20], [58, -0.29, 4.08], [100, -0.27, 4.22], [140, -0.29, 4.08], [180, -0.29, 4.08]]);
     case 'tali': return [-0.29, 4.08];
-    case 'angkat': return path(lf, [[0, -0.29, 4.08], [45, -0.62, 4.35], [85, -0.58, 5.02], [115, -0.25, 5.18], [180, -0.25, 5.18]]);
+    case 'angkat': return path(lf, [[0, -0.29, 4.08], [45, -0.70, 4.42], [85, -0.72, 5.10], [115, -0.25, 5.18], [180, -0.25, 5.18]]);
     case 'lepas': return path(lf, [[0, -0.25, 5.18], [142, -0.25, 5.18], [180, -0.42, 4.38]]);
-    case 'jalan': return path(lf, [[0, -0.42, 4.38], [30, 0.08, 4.25], [80, 0.38, 4.45], [135, 0.92, 5.02], [150, 0.92, 5.02]]);
-    case 'buang': return path(lf, [[0, 0.92, 5.02], [45, 1.02, 5.38], [150, 1.02, 5.42]]);
-    case 'payoff': return moveTo(lf, [1.02, 5.42], [0.72, 5.85], 0, 45);
-    case 'cta': return [0.72, 5.85];
+    case 'jalan': return path(lf, [[0, -0.42, 4.38], [30, 0.08, 4.25], [80, 0.34, 4.45], [135, 0.72, 4.98], [150, 0.72, 4.98]]);
+    case 'buang': return path(lf, [[0, 0.72, 4.98], [45, 0.78, 5.28], [150, 0.78, 5.32]]);
+    case 'payoff': return moveTo(lf, [0.78, 5.32], [0.48, 5.68], 0, 45);
+    case 'cta': return [0.48, 5.68];
     default: return [-0.30, 4.02];
   }
 }
 function diraPos(shot: string, lf: number): XZ {
   switch (shot) {
-    case 'nyangkut': return moveTo(lf, [1.38, 5.38], [1.08, 5.22], 20, 80);
-    case 'dorong': return moveTo(lf, [1.08, 5.22], [0.96, 5.14], 30, 90);
-    case 'tali': return moveTo(lf, [0.96, 5.14], [0.84, 5.04], 0, 55);
-    case 'angkat': return moveTo(lf, [0.84, 5.04], [0.88, 5.08], 60, 120);
-    case 'lepas': return path(lf, [[0, 0.88, 5.08], [20, 0.88, 5.08], [110, 1.02, 5.26], [135, 1.08, 5.32], [180, 1.08, 5.32]]);
-    case 'jalan': return path(lf, [[0, 1.08, 5.32], [70, 1.42, 5.78], [135, 1.78, 6.18], [150, 1.78, 6.18]]);
-    case 'buang': return path(lf, [[0, 1.78, 6.18], [35, 2.30, 6.28], [70, 2.38, 5.85], [150, 2.38, 5.85]]);
-    case 'payoff': return moveTo(lf, [2.38, 5.85], [2.32, 6.12], 5, 55);
-    case 'cta': return [2.32, 6.12];
+    case 'nyangkut': return moveTo(lf, [1.12, 5.30], [0.88, 5.16], 15, 65);
+    case 'dorong': return moveTo(lf, [0.88, 5.16], [0.80, 5.08], 25, 80);
+    case 'tali': return moveTo(lf, [0.80, 5.08], [0.70, 4.98], 0, 40);
+    case 'angkat': return moveTo(lf, [0.70, 4.98], [0.76, 5.04], 60, 120);
+    case 'lepas': return path(lf, [[0, 0.76, 5.04], [20, 0.76, 5.04], [110, 0.92, 5.20], [135, 0.98, 5.26], [180, 0.98, 5.26]]);
+    case 'jalan': return path(lf, [[0, 0.98, 5.26], [70, 1.22, 5.62], [135, 1.76, 6.06], [150, 1.76, 6.06]]);
+    case 'buang': return path(lf, [[0, 1.76, 6.06], [35, 1.90, 6.04], [70, 1.84, 5.78], [150, 1.84, 5.78]]);
+    case 'payoff': return moveTo(lf, [1.84, 5.78], [1.76, 5.98], 5, 55);
+    case 'cta': return [1.76, 5.98];
     default: return [1.38, 5.38];
   }
 }
 function amiraPos(shot: string, lf: number): XZ {
   switch (shot) {
-    case 'nyangkut': return moveTo(lf, [-1.08, 5.48], [-0.82, 5.24], 28, 85);
-    case 'dorong': return moveTo(lf, [-0.82, 5.24], [-0.64, 5.12], 40, 110);
-    case 'tali': return moveTo(lf, [-0.64, 5.12], [-0.88, 5.28], 10, 80);
-    case 'angkat': return moveTo(lf, [-0.88, 5.28], [-1.05, 4.90], 30, 95);
-    case 'lepas': return path(lf, [[0, -1.05, 4.90], [135, -1.05, 4.90], [155, -1.08, 5.0], [180, -1.08, 5.0]]);
-    case 'jalan': return moveTo(lf, [-1.08, 5.0], [-0.72, 5.52], 10, 80);
-    case 'buang': return moveTo(lf, [-0.72, 5.52], [-0.28, 5.68], 15, 85);
-    case 'payoff': return moveTo(lf, [-0.28, 5.68], [-0.35, 5.90], 0, 45);
-    case 'cta': return [-0.35, 5.90];
+    case 'nyangkut': return moveTo(lf, [-0.92, 5.38], [-0.78, 5.24], 20, 70);
+    case 'dorong': return moveTo(lf, [-0.78, 5.24], [-0.64, 5.12], 35, 95);
+    case 'tali': return moveTo(lf, [-0.64, 5.12], [-0.82, 5.28], 10, 70);
+    case 'angkat': return moveTo(lf, [-0.82, 5.28], [-1.04, 4.88], 25, 85);
+    case 'lepas': return path(lf, [[0, -0.86, 4.92], [135, -0.86, 4.92], [155, -0.88, 5.02], [180, -0.88, 5.02]]);
+    case 'jalan': return moveTo(lf, [-1.0, 5.0], [-0.66, 5.48], 10, 80);
+    case 'buang': return moveTo(lf, [-0.66, 5.48], [-0.20, 5.58], 15, 85);
+    case 'payoff': return moveTo(lf, [-0.20, 5.58], [0.14, 5.76], 0, 45);
+    case 'cta': return [0.14, 5.76];
     default: return [-1.08, 5.48];
   }
 }
@@ -104,10 +104,10 @@ function guestPos(shot: string, lf: number): XZ {
     case 'tali': return moveTo(lf, [0.84, 3.92], [0.72, 4.06], 20, 90);
     case 'angkat': return moveTo(lf, [0.72, 4.06], [0.66, 3.86], 10, 70);
     case 'lepas': return path(lf, [[0, 0.66, 3.86], [135, 0.66, 3.86], [160, 0.70, 4.12], [180, 0.70, 4.12]]);
-    case 'jalan': return path(lf, [[0, 0.70, 4.12], [70, 1.0, 4.30], [115, 1.25, 5.50], [150, 1.25, 5.90]]);
-    case 'buang': return moveTo(lf, [1.25, 5.90], [1.58, 6.38], 10, 110);
-    case 'payoff': return moveTo(lf, [1.58, 6.38], [1.38, 6.18], 0, 45);
-    case 'cta': return [1.38, 6.18];
+    case 'jalan': return path(lf, [[0, 0.70, 4.12], [80, 0.82, 4.32], [120, 0.86, 5.38], [150, 1.02, 5.72]]);
+    case 'buang': return moveTo(lf, [1.02, 5.72], [1.18, 6.04], 10, 110);
+    case 'payoff': return moveTo(lf, [1.18, 6.04], [1.08, 5.92], 0, 45);
+    case 'cta': return [1.08, 5.92];
     default: return [0.88, 3.72];
   }
 }
@@ -136,14 +136,14 @@ export function cartState(f: number): CartState {
       break;
     }
     case 'angkat':
-      tilt = 0.11 * sm((lf - 95) / 65); // roda depan terangkat pelan-pelan
+      tilt = 0.17 * sm((lf - 88) / 62); // roda depan terangkat pelan-pelan
       break;
     case 'lepas': {
       if (lf < 135) {
-        tilt = 0.11 + Math.sin(lf * 0.7) * 0.008; // menahan miring, tali meregang
+        tilt = 0.17 + Math.sin(lf * 0.7) * 0.008; // menahan miring, tali meregang
       } else {
         const t = sm((lf - 135) / 20);
-        tilt = 0.11 * (1 - t) + Math.sin((lf - 135) / 6) * 0.02 * Math.exp(-(lf - 135) / 18); // jatuh + settle
+        tilt = 0.17 * (1 - t) + Math.sin((lf - 135) / 6) * 0.02 * Math.exp(-(lf - 135) / 18); // jatuh + settle
         c = lerpXZ(CART0, CART_LURCH, t); // melonjak maju saat terlepas
         spin = 2.5 * t;
       }
@@ -167,7 +167,7 @@ export function cartState(f: number): CartState {
 
 // ---------- keadaan prop lain (sumber tunggal untuk set.tsx) ----------
 export type PropState = {
-  tali: V3; taliScale: number; taliStretch: number; // 0 di roda, 1 meregang ke tangan Dira
+  tali: V3; taliScale: number; taliStretch: number; taliWheel: number; // 0 di roda, 1 meregang ke tangan Dira
   bag: V3;          // kantong belanjaan tamu
   lidBounce: number; // tutup bin memantul sesudah ditepuk Dira
   orangeShift: number; // jeruk di keranjang bergeser saat didorong
@@ -179,32 +179,32 @@ export function propState(f: number): PropState {
   const shot = shotAt(f).name, lf = f - SHOT_START[shot];
   const D = diraPos(shot, lf), T = guestPos(shot, lf);
   const diraHands: V3 = [D[0] - 0.05, 0.45, D[1] + 0.28];
-  const wheelUp: V3 = [WHEEL[0], WHEEL[1] + 0.09, WHEEL[2]]; // roda terangkat beat angkat/lepas
+  const wheelUp: V3 = [WHEEL[0], WHEEL[1] + 0.14, WHEEL[2]]; // roda terangkat beat angkat/lepas
 
-  let tali: V3 = WHEEL, taliScale = 1, taliStretch = 0;
+  let tali: V3 = WHEEL, taliScale = 1, taliStretch = 0, taliWheel = 1;
   switch (shot) {
     case 'angkat':
-      tali = mix3(WHEEL, wheelUp, sm((lf - 95) / 65), 0);
+      tali = mix3(WHEEL, wheelUp, sm((lf - 88) / 62), 0);
       break;
     case 'lepas':
       if (lf < 135) {
-        taliStretch = sm((lf - 20) / 115);
+        taliStretch = sm((lf - 20) / 115); taliWheel = 1 - sm((lf - 55) / 70);
         tali = mix3(wheelUp, [(wheelUp[0] + diraHands[0]) / 2, 0.22, (wheelUp[2] + diraHands[2]) / 2], taliStretch * 0.7, 0);
       } else {
         tali = mix3([(wheelUp[0] + diraHands[0]) / 2, 0.22, (wheelUp[2] + diraHands[2]) / 2], diraHands, sm((lf - 135) / 14), 0.05);
-        taliScale = 0.55; // gulungan di tangan, tidak sebesar lilitan di roda
+        taliWheel = 0; taliScale = 0.55; // gulungan di tangan, tidak sebesar lilitan di roda
       }
       break;
     case 'jalan':
-      tali = diraHands; taliScale = 0.55;
+      taliWheel = 0; tali = diraHands; taliScale = 0.55;
       break;
     case 'buang':
-      if (lf < 65) { tali = diraHands; taliScale = 0.55; }
+      taliWheel = 0; if (lf < 65) { tali = diraHands; taliScale = 0.55; }
       else if (lf < 83) tali = mix3(diraHands, [BIN[0], 0.68, BIN[1]], sm((lf - 65) / 18), 0.1);
       else { tali = [BIN[0], 0.38, BIN[1]]; taliScale = 0.7; } // di dalam bin, tertutup lid
       break;
     case 'payoff': case 'cta':
-      tali = [BIN[0], 0.38, BIN[1]]; taliScale = 0.7;
+      taliWheel = 0; tali = [BIN[0], 0.38, BIN[1]]; taliScale = 0.7;
       break;
     default:
       tali = WHEEL;
@@ -217,7 +217,7 @@ export function propState(f: number): PropState {
   if (shot === 'dorong') orangeShift = Math.sin(lf * 0.55) * 0.03;
   else if (shot === 'lepas' && lf >= 135) orangeShift = Math.sin((lf - 135) / 5) * 0.04 * Math.exp(-(lf - 135) / 20);
 
-  return {tali, taliScale, taliStretch, bag: [T[0] + 0.27, 0.38, T[1] + 0.2], lidBounce, orangeShift};
+  return {tali, taliScale, taliStretch, taliWheel, bag: [T[0] + 0.27, 0.38, T[1] + 0.2], lidBounce, orangeShift};
 }
 
 export function stage(f: number): Stage {
@@ -257,7 +257,7 @@ export function stage(f: number): Stage {
       put('arza', A, {pace: 1.4, gaze: wheelGaze, hold: holdCart,
         ...seq(lf, [[0, 'push', 'tired'], [70, 'push', 'listen']])});
       put('dira', D, {pace: 1.5, gaze: wheelGaze,
-        ...seq(lf, [[0, 'walk', 'worried'], [55, 'bend', 'listen'], [95, 'point', 'surprised'], [140, 'bend', 'listen']])});
+        ...seq(lf, [[0, 'walk', 'worried'], [38, 'bend', 'listen'], [82, 'point', 'surprised'], [128, 'bend', 'listen']])});
       put('amira', M, {pace: 1.4, gaze: lf < 95 ? cartGaze : wheelGaze,
         ...seq(lf, [[0, 'guard', 'worried'], [10, 'walk', 'worried'], [70, 'guard', 'worried'], [102, 'guard', 'surprised']])});
       put('woman', T, {pace: 1.3, gaze: wheelGaze,
@@ -265,7 +265,7 @@ export function stage(f: number): Stage {
       break;
     case 'angkat':
       put('arza', A, {pace: 1.6, gaze: lf < 85 ? cartGaze : wheelGaze,
-        ...seq(lf, [[0, 'walk', 'listen'], [115, 'bend', 'worried'], [150, 'carry', 'worried']])});
+        ...seq(lf, [[0, 'walk', 'listen'], [82, 'bend', 'worried'], [112, 'carry', 'worried']])});
       put('dira', D, {pace: 1.3, gaze: wheelGaze,
         ...seq(lf, [[0, 'bend', 'listen'], [60, 'bend', 'worried']])});
       put('amira', M, {pace: 1.4, gaze: cartGaze,
@@ -297,7 +297,7 @@ export function stage(f: number): Stage {
       put('arza', A, {pace: 1.3, gaze: cartGaze,
         ...seq(lf, [[0, 'push', 'happy'], [45, 'idle', 'proud']])});
       put('dira', D, {pace: 1.5, gaze: [BIN[0], 0.6, BIN[1]],
-        ...seq(lf, [[0, 'carryWalk', 'happy'], [62, 'carry', 'happy'], [65, 'present', 'happy'], [85, 'bend', 'happy'], [110, 'idle', 'proud']])});
+        ...seq(lf, [[0, 'carryWalk', 'happy'], [58, 'carry', 'happy'], [63, 'present', 'happy'], [84, 'bend', 'happy'], [108, 'idle', 'proud']])});
       put('amira', M, {pace: 1.4, gaze: [T[0], 1.0, T[1]],
         ...seq(lf, [[0, 'idle', 'happy'], [15, 'walk', 'happy'], [85, 'wave', 'happy'], [125, 'idle', 'happy']])});
       put('woman', T, {pace: 1.5, gaze: 'cam',
