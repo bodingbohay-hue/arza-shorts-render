@@ -1,4 +1,4 @@
-# 16 Kucing di Rak Roti — catatan produksi (staging/proof, BELUM render/upload)
+# 16 Kucing di Rak Roti — catatan produksi (FINAL render 2026-12-12, BELUM upload)
 
 Naskah lama verbatim dari paket-kucing-besok-2026-12-12 (keputusan user
 2026-12-11: naskah lama jangan diubah; file perbaikan-hook DITOLAK, tidak
@@ -19,9 +19,10 @@ ROTI!". Pertanyaan komentar pin: "Kalau lihat kucing di rak toko, kamu
 panggil pemilik toko atau coba turunkan sendiri?"
 
 ## Status
-- Staging + proof saja. TIDAK ada suara (AUDIO.voice=null, WORDS timing
-  sementara proporsional per beat, wajib retime dari audio Rehan asli),
-  TIDAK render video, TIDAK upload.
+- FINAL: narasi Rehan 9 segmen di-stitch 44,000 dtk (-16,55 LUFS, TP -2,21),
+  WORDS 78 kata di-retime, AUDIO.voice tersambung, render chunked GH Actions
+  run 48946398557 sukses, file ~/workspace/episode-kucing-di-rak-roti.mp4
+  (720x1280, 30fps, 1320 frame). BELUM upload — slot 19.00 WIB.
 - Registrasi episode tidak mengubah file bersama: env
   VIDEO=16_kucing_di_rak_roti (remotion.config.ts alias @story), pola
   episode 14/15.
@@ -106,9 +107,9 @@ roti. Caption 85%.
   beat4 wajah Arza terbaca front 3/4.
 
 ## Cacat tersisa (jujur)
-1. Narasi/SFX final belum ada (suara Rehan belum digenerate);
-   sinkron final kata–gerakan menunggu audio asli + retime WORDS.
-   Jangan render final dari timing proporsional ini.
+1. WORDS retime dari batas ucapan segmen + proporsional karakter,
+   bukan whisper word-timestamp; sinkron beat terverifikasi strip,
+   sinkron kata per kata aproksimasi.
 2. Caption beat 1 = narasi verbatim, bukan teks hook "KUCING DI RAK
    ROTI!" (engine caption dari WORDS; naskah tidak diubah).
 3. Rig kit tanpa genggaman jari: tangan Dira/Goldman terbaca di dekat
