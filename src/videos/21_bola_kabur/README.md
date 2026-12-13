@@ -1,4 +1,4 @@
-# 21 Bola-Bolanya Kabur Semua! — PROOF staging (2026-12-13, BELUM narasi/render/upload)
+# 21 Bola-Bolanya Kabur Semua! — FINAL render (2026-12-13, BELUM upload)
 
 32 detik, 960 frame, 30fps, 8 beat x 4 dtk. Audiens umum, Not made for
 kids, AI disclosure Yes (rencana upload). Judul: "Bola-Bolanya Kabur
@@ -16,9 +16,11 @@ gerak ke timur profil dir=1 muka/badan ke arah bola (gate arah muka
 - PROOF staging: still 720x1280 frame tengah tiap beat
   (60/180/300/420/540/660/780/900) + contact-sheet.jpg 4x2 +
   contact-sheet-bw.jpg di ~/workspace/stickman-stills/21-bola-kabur/.
-- AUDIO.voice null, BELUM narasi Rehan, BELUM render video, BELUM
-  upload. WORDS 43 kata = timing rencana proporsional per beat dari
-  naskah 8 segmen; wajib retime dari segmen suara asli.
+- AUDIO.voice narasi-bola-kabur.mp3 32,000 dtk: narasi Rehan 8 segmen
+  stitch beat 4 dtk (tempo asli 1,0x) + SFX bola pantul/tangkap/topi.
+  WORDS 43 kata retime dari batas ucapan asli. Render chunked run
+  49094581378 sukses, final ~/workspace/episode-bola-kabur.mp4
+  720x1280 30fps 960 frame, loudness -17,30 LUFS TP -6,24. BELUM upload.
 - Render still: VIDEO=21_bola_kabur node scripts/stills.mjs
   ~/workspace/stickman-stills/21-bola-kabur 60,180,300,420,540,660,780,900
 
