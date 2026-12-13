@@ -114,9 +114,9 @@ function arzaPos(shot: string, lf: number): XZ {
     case 'hook': return glide(lf, [3.55, 11.5], [2.05, 11.55], 0, 90);
     case 'kejar': return glide(lf, [2.05, 11.55], [-1.15, 12.1], 0, 150);
     case 'es':
-      if (lf < 92) return glide(lf, [-1.15, 12.1], [-3.85, 12.1], 0, 92);
-      if (lf < 126) return glide(lf, [-3.85, 12.1], [-4.1, 12.15], 92, 126); // terpeleset es
-      return glide(lf, [-4.1, 12.15], [-4.75, 12.1], 126, 150);
+      if (lf < 92) return glide(lf, [-1.15, 12.1], [-3.85, 12.85], 0, 92); // v2: geser selatan supaya wajah tidak ketutup Dira (OCCL)
+      if (lf < 126) return glide(lf, [-3.85, 12.85], [-4.1, 12.8], 92, 126); // terpeleset es
+      return glide(lf, [-4.1, 12.8], [-4.75, 12.1], 126, 150);
     // PROOF FIX 2: Arza mendekat ke jalur gerobak/Dira (z12,1 -> 11,0)
     // supaya klaster rem rapat dan Dira terbaca lebih besar.
     case 'rem': return lf < 60 ? glide(lf, [-4.75, 12.1], [-6.35, 11.2], 0, 60) : glide(lf, [-6.35, 11.2], [-8.15, 11.0], 60, 150);
@@ -278,47 +278,51 @@ export function stage(f: number): Stage {
   // lompatan Dira melewati es jatuh (beat es lf68-98)
   const diraJump = st.name === 'es' && lf >= 68 && lf <= 98
     ? Math.sin((lf - 68) / 30 * Math.PI) * 0.34 : 0;
+  // FIX v2 (kritik user 2026-12-13): gerak dunia -x terproyeksi ke
+  // KANAN frame kamera az~132-160, jadi profil lari wajib dir:+1
+  // (muka/badan menghadap gerobak di kanan). dir:-1 lama membuat
+  // muka menghadap belakang/kiri walau lari mengejar ke kanan.
   switch (st.name) {
     case 'hook':
-      put('arza', A, {pace: 2.3, view: 'side', dir: -1, gaze: cartGaze, sweat: true,
+      put('arza', A, {pace: 2.3, view: 'side', dir: 1, gaze: cartGaze, sweat: true,
         ...seq(lf, [[0, 'push', 'surprised']])});
-      put('dira', D, {pace: 2.2, view: 'side', dir: -1, gaze: cartGaze,
+      put('dira', D, {pace: 2.2, view: 'side', dir: 1, gaze: cartGaze,
         ...seq(lf, [[0, 'walk', 'surprised']])});
       break;
     case 'kejar':
-      put('arza', A, {pace: 2.5, view: 'side', dir: -1, gaze: cartGaze, sweat: true,
+      put('arza', A, {pace: 2.5, view: 'side', dir: 1, gaze: cartGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried']])});
-      put('dira', D, {pace: 2.5, view: 'side', dir: -1, gaze: cartGaze, sweat: true,
+      put('dira', D, {pace: 2.5, view: 'side', dir: 1, gaze: cartGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried']])});
       break;
     case 'es':
-      put('arza', A, {pace: 2.4, view: 'side', dir: -1, gaze: cartGaze, sweat: true,
+      put('arza', A, {pace: 2.4, view: 'side', dir: 1, gaze: cartGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried'], [92, 'stepFreeze', 'surprised'], [126, 'walk', 'worried']])});
-      put('dira', D, {pace: 2.5, view: 'side', dir: -1, gaze: cartGaze, sweat: true,
+      put('dira', D, {pace: 2.5, view: 'side', dir: 1, gaze: cartGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried'], [68, 'bounce', 'surprised'], [98, 'walk', 'worried']])}, diraJump);
       break;
     case 'rem':
-      put('arza', A, {pace: 2.4, view: 'side', dir: -1, gaze: cartGaze, sweat: true,
+      put('arza', A, {pace: 2.4, view: 'side', dir: 1, gaze: cartGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried'], [104, 'point', 'surprised'], [128, 'walk', 'worried']])});
-      put('dira', D, {pace: lf < 105 ? 2.5 : 1.6, view: 'side', dir: -1, gaze: cartGaze, sweat: true,
+      put('dira', D, {pace: lf < 105 ? 2.5 : 1.6, view: 'side', dir: 1, gaze: cartGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried'], [42, 'pull', 'worried'], [105, 'stepFreeze', 'surprised'], [132, 'walk', 'worried']])});
       break;
     case 'pasar':
-      put('arza', A, {pace: 2.4, view: 'side', dir: -1, gaze: cartGaze, sweat: true, talk: lf >= 55 && lf < 125,
+      put('arza', A, {pace: 2.4, view: 'side', dir: 1, gaze: cartGaze, sweat: true, talk: lf >= 55 && lf < 125,
         ...seq(lf, [[0, 'walk', 'worried'], [52, 'point', 'surprised'], [126, 'walk', 'worried']])});
-      put('dira', D, {pace: 2.4, view: 'side', dir: -1, gaze: cartGaze, sweat: true,
+      put('dira', D, {pace: 2.4, view: 'side', dir: 1, gaze: cartGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried']])});
       break;
     case 'berhenti':
-      put('arza', A, {pace: 1.9, view: 'side', dir: -1, gaze: lf < 80 ? cartGaze : queueGaze, sweat: true,
+      put('arza', A, {pace: 1.9, view: 'side', dir: 1, gaze: lf < 80 ? cartGaze : queueGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried'], [96, 'tired', 'tired']])});
-      put('dira', D, {pace: 1.9, view: 'side', dir: -1, gaze: lf < 80 ? cartGaze : queueGaze, sweat: true,
+      put('dira', D, {pace: 1.9, view: 'side', dir: 1, gaze: lf < 80 ? cartGaze : queueGaze, sweat: true,
         ...seq(lf, [[0, 'walk', 'worried'], [100, 'tired', 'surprised']])});
       break;
     case 'payoff':
       put('arza', A, {gaze: queueGaze,
         ...seq(lf, [[0, 'tired', 'tired'], [42, 'present', 'happy']])});
-      put('dira', D, {pace: 1.7, gaze: lf < 55 ? cartGaze : queueGaze,
+      put('dira', D, {pace: 1.7, ...(lf < 52 ? {view: 'side' as const, dir: 1 as const} : {}), gaze: lf < 55 ? cartGaze : queueGaze,
         ...seq(lf, [[0, 'walk', 'surprised'], [52, 'present', 'happy']])});
       break;
     case 'moral':
