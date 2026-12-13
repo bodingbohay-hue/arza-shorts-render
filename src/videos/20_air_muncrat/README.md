@@ -84,3 +84,18 @@ Jangan lupa like, subscribe, dan komen ya."
    subjek di paruh bawah frame.
 4. WORDS/caption timing rencana, belum sinkron suara asli; SFX
    belum dibuat.
+
+## FINAL render 2026-12-13
+- Narasi Rehan 8 segmen stitch beat 0-4/4-9/9-14/14-19/19-24/24-28/
+  28-33/33-38; seg8 moral+CTA tempo 1,25x mulai 32,32 (CTA 35,4-37,85
+  sinkron wave). SFX sintetis: semburan air 0-28,3 berhenti mendadak,
+  selang whoosh 14-19, keran derit, ember clank+cipratan, sapu swish.
+  AUDIO.voice narasi-air-muncrat.mp3 38,000 dtk. WORDS 46 kata retime
+  batas ucapan asli.
+- Amira kejar diperketat: gaze lurus timur setinggi mata z sama badan
+  ke kotak/keran utama (profil penuh ke target).
+- Render chunked GitHub Actions run 49091098497 commit 157a110.
+  Final ~/workspace/episode-air-muncrat.mp4 38,000 dtk 720x1280 30fps
+  1140 frame ~15 MB, loudness -16,54 LUFS TP -4,55 dBTP.
+  Strip ~/workspace/episode-air-muncrat-strip.jpg dicek visual.
+- Gates PASS hard=0 warnings=0. Belum upload.
