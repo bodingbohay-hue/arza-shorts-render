@@ -90,3 +90,11 @@ Camera distance checker: PASS 15 dtk close 33% medium 50% wide 17%
    WORDS dari batas ucapan asli + verifikasi audio (jeda hujan nyangkut).
 3. SFX sinkron beat bila diputuskan pakai.
 4. Render final + cek 5x video final sebelum upload slot 2026-12-14.
+
+## Final 2026-12-13 (ACC user, slot 2026-12-14 08.00)
+Narasi Rehan 5 segmen stitch 15,000 dtk (tempo seg1 1,25 seg2 1,0 seg3
+1,08 seg4 1,17 seg5 1,25; jeda hujan nyangkut 5-7,5) + SFX angin/hujan/
+cipratan/meong/pop payung, WORDS retime batas ucapan asli. Render
+chunked run 49089482984, final ~/workspace/episode-payung-terbang.mp4
+15,000 dtk 720x1280 30fps 450 frame, loudness -17,18 LUFS. Gate arah
+muka PASS (kejar profil ke payung). Belum upload (parent).
