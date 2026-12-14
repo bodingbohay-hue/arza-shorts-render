@@ -1,4 +1,4 @@
-# 24 Magnetnya Menarik Semua Benda Besi! — PROOF staging (2026-12-14, BELUM narasi/render/upload)
+# 24 Magnetnya Menarik Semua Benda Besi! — FINAL render (2026-12-14, siap upload terjadwal)
 
 36 detik, 1080 frame, 30fps, 8 beat. Slot rencana 2026-12-16 19.00
 WIB, user ACC produksi 2026-12-14 via WhatsApp. Audiens umum,
@@ -20,11 +20,22 @@ berlapis, bukan kejar benda kabur (Payung/Bola), bukan muncrat
 (Air), bukan membesar (Adonan), bukan roboh berantai (Kaleng).
 
 ## Status
-- PROOF staging: still 720x1280 frame tengah tiap beat + contact
-  sheet warna + BW di ~/workspace/stickman-stills/24-magnet-raksasa/
-  (f0030/0195/0345/0495/0645/0795/0930/1035).
-- AUDIO.voice masih null, WORDS 43 kata timing rencana — retime
-  setelah segmen Rehan masuk.
+- FINAL: narasi Rehan 8 segmen stitch tempo asli (mulai
+  0,12/4,35/9,35/14,35/19,35/24,35/29,35/32,65) + SFX magnet
+  sinkron (besi meluncur/nempel dentang, geseran meja, kacamata
+  nempel, roda troli, knock kayu + besi jatuh satu-satu, susun,
+  tutup kotak + ding payoff), WORDS 43 kata retime batas ucapan
+  asli, public/narasi-magnet-raksasa.mp3 36,000 dtk -17,4 LUFS,
+  AUDIO.voice tersambung.
+- Render chunked GitHub Actions run 49258689593 (Final720 lite
+  1080 frame) success; file final ~/workspace/episode-magnet-raksasa.mp4
+  720x1280 30fps 1080 frame 36,011 dtk 12,4 MB, tanpa black frame.
+- QC final strip 9 titik: caption sinkron, hook magnet+benda
+  nempel frame 1, kacamata nempel, troli jalan, twist papan kayu,
+  payoff frontal, CTA melambai; upload_package_check dengan
+  video_path PASS.
+- Still proof + contact sheet warna/BW tetap di
+  ~/workspace/stickman-stills/24-magnet-raksasa/.
 - Render still: VIDEO=24_magnet_raksasa node scripts/stills.mjs
   ~/workspace/stickman-stills/24-magnet-raksasa 30,195,345,495,645,795,930,1035
 
@@ -52,7 +63,7 @@ Face-direction gate (user 2026-12-13): gerak/menatap profil dir ke
 magnet/troli/papan, gaze muka target; frontal hanya payoff
 akhir/CTA berhenti. Tanpa walk front.
 
-## Naskah narasi (43 kata, belum narasi)
+## Naskah narasi (43 kata, Rehan)
 "Magnetnya menarik semua benda besi! Yang di meja ikut meluncur
 semua! Kacamata Goldman pun ikut nempel! Trolinya sampai jalan
 sendiri! Diselipkan kayu... eh, lepas semua! Disusun di kayu, jadi
@@ -62,16 +73,9 @@ Segmen per beat: hidden_files/narasi-magnet-raksasa-segmen.md di
 goal youtube-shorts-channel-monetization.
 
 ## Kurang untuk lanjut
-1. Narasi Rehan per beat via website ElevenLabs (parent) + stitch
-   36 dtk + SFX (denting besi nempel berurutan, geseran meja,
-   kacamata meluncur, roda troli, hening lalu besi jatuh satu-satu,
-   susun, tutup kotak kayu, ding payoff) + retime WORDS dari batas
-   ucapan asli + verifikasi audio, sambungkan
-   AUDIO.voice = narasi-magnet-raksasa.mp3.
-2. Render final chunked GitHub Actions (video=24_magnet_raksasa,
-   Final720, lite, total_frames=1080) + cek 5x video final +
-   upload package check dengan video_path sebelum upload terjadwal
-   slot 2026-12-16 19.00 WIB.
+- Upload terjadwal slot 2026-12-16 19.00 WIB oleh parent
+  (browser), judul/deskripsi sesuai paket, Not made for kids,
+  AI disclosure Yes. Komentar pancingan cron 19.02 WIB sudah ada.
 
 ## Bukti cek (proof 2026-12-14)
 - Gates engine: PASS hard=0 waived=0 warnings=0. Perintah:
