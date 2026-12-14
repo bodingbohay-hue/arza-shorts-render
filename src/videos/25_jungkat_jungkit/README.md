@@ -1,4 +1,4 @@
-# 25 Jungkat-Jungkitnya Nggak Mau Turun! — PROOF (2026-12-14, belum narasi/render/upload)
+# 25 Jungkat-Jungkitnya Nggak Mau Turun! — FINAL (2026-12-14, siap upload terjadwal)
 
 36 detik, 1080 frame, 30fps, 8 beat. Slot rencana 2026-12-17 08.00
 WIB. Audiens umum, Not made for kids, AI disclosure Yes (rencana
@@ -21,11 +21,15 @@ seimbang — bukan kejar benda kabur (Payung/Bola), bukan muncrat
 bukan tarikan magnet (Magnet).
 
 ## Status
-- PROOF tahap 1: staging + stills + semua gate lolos (di bawah).
-- AUDIO.voice null: narasi Rehan BELUM dibuat (ElevenLabs diurus
-  parent), WORDS 35 kata timing rencana per beat, caption tidak
-  menyeberang segmen. Retime wajib dari batas ucapan asli nanti.
-- Render final BELUM, upload BELUM, cron komentar BELUM.
+- FINAL: narasi Rehan 8 segmen di-stitch tempo asli + SFX sinkron
+  (derit papan, karung pasir thud, goyang, geser, knock seimbang,
+  ding payoff), public/narasi-jungkat-jungkit.mp3 36,000 dtk
+  -17,0 LUFS, WORDS 35 kata retime batas ucapan asli, AUDIO.voice
+  tersambung. Render chunked GitHub Actions run 49299773712
+  (Final720 lite 1080 frame) success; file final
+  ~/workspace/episode-jungkat-jungkit.mp4 720x1280 36,011 dtk
+  -17,01 LUFS, QC strip 9 titik + upload_package_check video_path
+  PASS. Upload terjadwal + cron komentar diurus parent.
 - Still proof + contact sheet warna/BW di
   ~/workspace/stickman-stills/25-jungkat-jungkit/.
 - Render still: VIDEO=25_jungkat_jungkit node scripts/stills.mjs
