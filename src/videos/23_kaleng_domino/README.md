@@ -89,3 +89,19 @@ lebih rapi! Jangan lupa like, subscribe, dan komen ya."
 - Distinctness: Arza kuning topi biru vs Goldman biru tua fedora
   paling tinggi tidak berbagi warna dominan; BW siluet topi paruh
   kecil vs fedora + apron terbaca beda.
+
+## Final render (2026-12-14)
+- Render chunked GitHub Actions run 49202005746 (Final720, lite,
+  1080 frame) success; file final ~/workspace/episode-kaleng-domino.mp4
+  720x1280, 30fps, 1080 frame, 36,011 dtk, -17,58 LUFS, tanpa black frame.
+- QC final 5x sendiri: strip 9 titik (frame 1 hook menara kaleng,
+  tiap beat, payoff piramida+raksasa puncak, CTA frontal melambai),
+  caption sinkron kata di semua titik cek, arah muka profil ke
+  robohan saat gerak + frontal hanya payoff/CTA berhenti, kamera
+  close/medium/wide bervariasi, distinctness warna+BW Arza kuning
+  topi biru vs Goldman biru tua fedora lolos.
+- Upload package checker dengan video_path: PASS.
+- BELUM upload: siap upload terjadwal 2026-12-16 08.00 WIB judul
+  "Satu Kaleng Jatuh, Semua Ikut Roboh! 🥫 #shorts", audiens umum,
+  Not made for kids, AI disclosure Yes; komentar pancingan cron
+  arza-komentar-kaleng-domino 2026-12-16 08.02 WIB.
