@@ -1,4 +1,4 @@
-# 22 Adonannya Mengembang Jadi Raksasa! — PROOF staging (2026-12-14, BELUM narasi/render/upload)
+# 22 Adonannya Mengembang Jadi Raksasa! — FINAL render (2026-12-14, BELUM upload)
 
 36 detik, 1080 frame, 30fps, 8 beat. Slot rencana 2026-12-15 19.00
 WIB, user sudah ACC naskah. Audiens umum, Not made for kids, AI
@@ -18,10 +18,15 @@ bukan kejar benda kabur.
 ## Status
 - PROOF staging: still 720x1280 frame tengah tiap beat + contact
   sheet warna + BW di ~/workspace/stickman-stills/22-adonan-raksasa/.
-- AUDIO.voice null, BELUM narasi Rehan, BELUM render video, BELUM
-  upload, BELUM commit/push. WORDS 42 kata = timing rencana
-  proporsional per beat dari teks naskah; wajib retime dari segmen
-  suara asli.
+- AUDIO.voice narasi-adonan-raksasa.mp3 36,000 dtk: narasi Rehan
+  8 segmen stitch tempo asli (mulai segmen digeser pola 20/21) +
+  SFX derit adonan/sendok jatuh/kursi bergeser/potong/desis
+  tekan/loyang/ding. WORDS 42 kata retime batas ucapan asli.
+  Render chunked run 49197579799 sukses, final
+  ~/workspace/episode-adonan-raksasa.mp4 720x1280 30fps 1080
+  frame, loudness -17,56 LUFS TP -6,21. Upload package check
+  PASS. BELUM upload; slot 2026-12-15 19.00 WIB, komentar
+  pancingan cron 19.02 WIB.
 - Render still: VIDEO=22_adonan_raksasa node scripts/stills.mjs
   ~/workspace/stickman-stills/22-adonan-raksasa 60,180,315,465,615,765,900,1020
 
