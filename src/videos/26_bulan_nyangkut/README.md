@@ -1,4 +1,4 @@
-# 26 Bulannya Nyangkut di Pohon! — STAGING/PROOF (2026-12-15, belum final)
+# 26 Bulannya Nyangkut di Pohon! — FINAL (2026-12-15, render lolos, belum upload)
 
 36 detik, 1080 frame, 30fps, 8 beat. Slot rencana **2026-12-17
 19.00 WIB** (Jungkat-Jungkit 17 Des 08.00 sudah terjadwal).
@@ -120,3 +120,14 @@ confetti, ding payoff.
   latar malam biru tua + bulan krem (bukan kuning Arza); BW
   siluet topi berparuh vs cloche hijau vs sanggul gaun vs
   fedora+kacamata terbaca beda.
+
+## Final 2026-12-15
+Narasi Rehan 8 segmen terunduh, md5 distinct, stitch SFX
+public/narasi-bulan-nyangkut.mp3 36,000 dtk (seg8 digeser
+32,65->32,45 agar CTA tidak kepotong), WORDS retime
+silencedetect, AUDIO.voice tersambung. Render Final720 lite
+chunked GH Actions run 49521689419 sukses ->
+~/workspace/episode-bulan-nyangkut.mp4 720x1280 30fps 1080
+frame 36,011 dtk, -17,18 LUFS, 0 black frame, strip 8 titik
+dicek visual, upload_package_check PASS. Kredit ElevenLabs
+sisa 1.573. Upload terjadwal 2026-12-17 19.00 WIB oleh parent.
