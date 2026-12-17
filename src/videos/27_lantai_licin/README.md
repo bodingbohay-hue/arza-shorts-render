@@ -100,3 +100,14 @@ melambat, ding payoff + music bed arpeggio C-Am-F-G.
 - Upload terjadwal slot 2026-12-18 08.00 WIB; komentar
   pancingan cron 08.02 WIB sudah dibuat.
 - Ukur view 1/6/24/72 jam umur sama vs Bulan Nyangkut.
+
+## Render video track 2026-12-17
+Render Final720 lite chunked GH Actions run 50068815968
+sukses -> ~/workspace/episode-lantai-licin-video.mp4
+720x1280 30fps 1080 frame 36,011 dtk, audio AAC SFX+bed
+-22,5 LUFS (level di bawah suara, belum narasi; audio QC
+hanya FAIL loudness, tidak ada dead air/true peak), 0 black
+frame, QC strip 9 titik dicek visual, upload_package_check
+PASS pada salinan paket dengan video_path video track.
+Tinggal narasi Rehan -> audio-stitch.py -> mux ganti audio
+-> episode-lantai-licin.mp4 -> audio QC + paket final.
