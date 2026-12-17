@@ -113,3 +113,14 @@ bergetar, tali ditarik berderit, klik terkunci, ding payoff.
   krem-sage, baju gunungan tanpa kuning dominan, tali teal
   kontras lawan lantai + koper; BW siluet topi berparuh vs
   sanggul gaun vs fedora+kacamata.
+
+## Video track final 2026-12-17
+Render Final720 lite chunked GH Actions run 50068381082 sukses
+-> ~/workspace/episode-koper-video.mp4 720x1280 30fps 1080
+frame 36,000 dtk video (36,011 dtk container, AAC senyap),
+0 black frame, strip 9 titik dari file final dicek visual
+(~/workspace/stickman-stills/28-koper/strip-final.jpg) cocok
+proof. Commit staging b8d1990. Menunggu narasi Rehan parent:
+jalankan audio-stitch.py -> mux otomatis
+~/workspace/episode-koper.mp4, lalu audio_qc_check +
+upload_package_check sebelum upload terjadwal.
