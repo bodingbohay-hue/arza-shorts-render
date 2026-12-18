@@ -108,3 +108,14 @@ menempel, musik nari kecil, ding payoff.
   terang, bayangan hitam pekat kontras, pohon hijau kanan,
   pagar cokelat, matahari kuning; BW siluet topi berparuh vs
   cloche hijau.
+
+## Video track final 2026-12-18
+Render Final720 lite chunked GH Actions run 50202992863 sukses
+-> ~/workspace/episode-bayangan-kabur-video.mp4 720x1280 30fps
+1080 frame 36,000 dtk video (36,011 dtk container), 0 black
+frame, strip 9 titik dari file final dicek visual
+(~/workspace/stickman-stills/29-bayangan-kabur/strip-final.jpg)
+cocok proof. Commit staging c4ae623. Menunggu narasi Rehan
+parent: jalankan audio-stitch.py -> mux otomatis
+~/workspace/episode-bayangan-kabur.mp4, lalu audio_qc_check +
+upload_package_check sebelum upload terjadwal.
