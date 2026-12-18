@@ -119,3 +119,16 @@ putar kipas, angin sepoi, ding payoff.
   gaun; dinding biru muda, kipas navy+koral, kertas/garis
   angin putih; BW siluet topi berparuh vs sanggul+gaun
   (contact sheet BW di folder stills).
+
+## Video track final 2026-12-18
+Render Final720 lite chunked GH Actions run 50253631434 sukses
+-> ~/workspace/episode-kipas-meniup-video.mp4 720x1280
+30fps 1080 frame 36,000 dtk video (36,011 dtk container, AAC
+senyap), 0 black frame, strip 9 titik dari file final dicek
+visual (~/workspace/stickman-stills/31-kipas-meniup/strip-final.jpg)
+cocok proof. Commit staging bf6b9d4, branch
+ep31-kipas-meniup. Menunggu narasi Rehan parent: segmen ke
+~/workspace/suara-referensi/rehan-kipas-meniup-seg/seg1..8.mp3
+lalu jalankan audio-stitch.py -> mux otomatis
+~/workspace/episode-kipas-meniup.mp4, lalu audio_qc_check
++ upload_package_check sebelum upload terjadwal.
