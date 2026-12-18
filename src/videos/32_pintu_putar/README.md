@@ -125,3 +125,17 @@ melambat, ding celah keluar, langkah mulus, ding payoff.
   tua+cokelat fedora; drum kaca biru pucat rangka navy tepi
   koral, lantai krem-koral; BW siluet topi berparuh vs
   fedora+kacamata.
+
+## Video track final 2026-12-18
+Render Final720 lite chunked GH Actions run 50249881965
+(branch ep32-pintu-putar) sukses -> ~/workspace/
+episode-pintu-putar-video.mp4 720x1280 30fps 1140 frame
+38,000 dtk video (38,000 dtk container, AAC senyap), 0 black
+frame, strip 9 titik dari file final dicek visual
+(~/workspace/stickman-stills/32-pintu-putar/strip-final.jpg)
+cocok proof. Commit staging 1614c15 di branch
+ep32-pintu-putar (belum merge main, hindari konflik ep31
+paralel). Menunggu narasi Rehan parent: jalankan
+audio-stitch.py -> mux otomatis ~/workspace/
+episode-pintu-putar.mp4, lalu audio_qc_check +
+upload_package_check sebelum upload terjadwal.
